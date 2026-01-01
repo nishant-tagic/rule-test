@@ -1,0 +1,46 @@
+{
+    "description": "Template for bulk testing - Copy and modify this file",
+    "tests": [
+        {
+            "name": "Test Name Here",
+            "state": "State Name or null",
+            "payload": {
+                "lob": "PA",
+                "source": "TATA-AIG",
+                "businessType": "New Business",
+                "prevPolicyEndDate": "",
+                "portability": false,
+                "tenure": 5,
+                "typeOfProduct": "Retail",
+                "isEmployee": false,
+                "goGreen": false,
+                "solId": "",
+                "producerCode": "8826000979",
+                "producerType": "Agency",
+                "ipAddress": "1.2.3.4",
+                "isExistingCustomer": false,
+                "branchLocation": "MUMBAI",
+                "loginEmail": "",
+                "policyStartDate": "10/11/2025",
+                "policyEndDate": "10/11/2026",
+                "proposer": {
+                    "address": {
+                        "pincode": "400042"
+                    },
+                    "occupation": "Accountant",
+                    "annualIncome": 1000000
+                },
+                "memberDetails": [
+                    {
+                        "dob": "02/01/2007",
+                        "relationship": "Self",
+                        "gender": "Male",
+                        "occupation": "Agricultural Engineer",
+                        "employmentType": "Salaried",
+                        "annualIncome": 1000000
+                    }
+                ]
+            }
+        }
+    ]
+}

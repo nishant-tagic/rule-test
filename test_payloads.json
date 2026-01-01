@@ -1,0 +1,217 @@
+{
+    "description": "Bulk test payloads for TATA AIG API workflow",
+    "tests": [
+        {
+            "name": "Test 1 - Maharashtra State",
+            "state": "Maharashtra",
+            "payload": {
+                "lob": "PA",
+                "source": "TATA-AIG",
+                "businessType": "New Business",
+                "prevPolicyEndDate": "",
+                "portability": false,
+                "tenure": 5,
+                "typeOfProduct": "Retail",
+                "isEmployee": false,
+                "goGreen": false,
+                "solId": "",
+                "producerCode": "8826000979",
+                "producerType": "Agency",
+                "ipAddress": "1.2.3.4",
+                "isExistingCustomer": false,
+                "branchLocation": "MUMBAI",
+                "loginEmail": "",
+                "policyStartDate": "10/11/2025",
+                "policyEndDate": "10/11/2026",
+                "proposer": {
+                    "address": {
+                        "pincode": "400042"
+                    },
+                    "occupation": "Accountant",
+                    "annualIncome": 1000000
+                },
+                "memberDetails": [
+                    {
+                        "dob": "02/01/2007",
+                        "relationship": "Self",
+                        "gender": "Male",
+                        "occupation": "Agricultural Engineer",
+                        "employmentType": "Salaried",
+                        "annualIncome": 1000000
+                    },
+                    {
+                        "dob": "01/01/1956",
+                        "relationship": "Spouse",
+                        "gender": "Female",
+                        "occupation": "Air Traffic Controller",
+                        "employmentType": "Self employed",
+                        "annualIncome": 1000000
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Test 2 - Karnataka State",
+            "state": "Karnataka",
+            "payload": {
+                "lob": "PA",
+                "source": "TATA-AIG",
+                "businessType": "New Business",
+                "prevPolicyEndDate": "",
+                "portability": false,
+                "tenure": 3,
+                "typeOfProduct": "Retail",
+                "isEmployee": false,
+                "goGreen": false,
+                "solId": "",
+                "producerCode": "8826000979",
+                "producerType": "Agency",
+                "ipAddress": "1.2.3.4",
+                "isExistingCustomer": false,
+                "branchLocation": "BANGALORE",
+                "loginEmail": "",
+                "policyStartDate": "10/11/2025",
+                "policyEndDate": "10/11/2028",
+                "proposer": {
+                    "address": {
+                        "pincode": "560001"
+                    },
+                    "occupation": "Software Engineer",
+                    "annualIncome": 1500000
+                },
+                "memberDetails": [
+                    {
+                        "dob": "15/05/1990",
+                        "relationship": "Self",
+                        "gender": "Male",
+                        "occupation": "Software Engineer",
+                        "employmentType": "Salaried",
+                        "annualIncome": 1500000
+                    },
+                    {
+                        "dob": "20/08/1992",
+                        "relationship": "Spouse",
+                        "gender": "Female",
+                        "occupation": "Teacher",
+                        "employmentType": "Salaried",
+                        "annualIncome": 800000
+                    },
+                    {
+                        "dob": "10/03/2020",
+                        "relationship": "Son1",
+                        "gender": "Male",
+                        "occupation": "Toddler / Preschooler",
+                        "employmentType": "Home Maker/ Non Salaried",
+                        "annualIncome": 0
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Test 3 - Delhi State",
+            "state": "Delhi",
+            "payload": {
+                "lob": "PA",
+                "source": "TATA-AIG",
+                "businessType": "New Business",
+                "prevPolicyEndDate": "",
+                "portability": false,
+                "tenure": 1,
+                "typeOfProduct": "Retail",
+                "isEmployee": false,
+                "goGreen": false,
+                "solId": "",
+                "producerCode": "8826000979",
+                "producerType": "Agency",
+                "ipAddress": "1.2.3.4",
+                "isExistingCustomer": false,
+                "branchLocation": "DELHI",
+                "loginEmail": "",
+                "policyStartDate": "10/11/2025",
+                "policyEndDate": "10/11/2026",
+                "proposer": {
+                    "address": {
+                        "pincode": "110001"
+                    },
+                    "occupation": "Doctor",
+                    "annualIncome": 2000000
+                },
+                "memberDetails": [
+                    {
+                        "dob": "10/10/1985",
+                        "relationship": "Self",
+                        "gender": "Female",
+                        "occupation": "Doctor",
+                        "employmentType": "Self employed",
+                        "annualIncome": 2000000
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Test 4 - No State Filter",
+            "state": null,
+            "payload": {
+                "lob": "PA",
+                "source": "TATA-AIG",
+                "businessType": "New Business",
+                "prevPolicyEndDate": "",
+                "portability": false,
+                "tenure": 5,
+                "typeOfProduct": "Retail",
+                "isEmployee": false,
+                "goGreen": false,
+                "solId": "",
+                "producerCode": "8826000979",
+                "producerType": "Agency",
+                "ipAddress": "1.2.3.4",
+                "isExistingCustomer": false,
+                "branchLocation": "MUMBAI",
+                "loginEmail": "",
+                "policyStartDate": "10/11/2025",
+                "policyEndDate": "10/11/2030",
+                "proposer": {
+                    "address": {
+                        "pincode": "400042"
+                    },
+                    "occupation": "Business Owner",
+                    "annualIncome": 3000000
+                },
+                "memberDetails": [
+                    {
+                        "dob": "01/01/1980",
+                        "relationship": "Self",
+                        "gender": "Male",
+                        "occupation": "Business Owner",
+                        "employmentType": "Self employed",
+                        "annualIncome": 3000000
+                    },
+                    {
+                        "dob": "05/05/1982",
+                        "relationship": "Spouse",
+                        "gender": "Female",
+                        "occupation": "Home Maker",
+                        "employmentType": "Home Maker/ Non Salaried",
+                        "annualIncome": 0
+                    },
+                    {
+                        "dob": "15/06/2010",
+                        "relationship": "Son1",
+                        "gender": "Male",
+                        "occupation": "Students",
+                        "employmentType": "Home Maker/ Non Salaried",
+                        "annualIncome": 0
+                    },
+                    {
+                        "dob": "20/09/2012",
+                        "relationship": "Daughter1",
+                        "gender": "Female",
+                        "occupation": "Students",
+                        "employmentType": "Home Maker/ Non Salaried",
+                        "annualIncome": 0
+                    }
+                ]
+            }
+        }
+    ]
+}

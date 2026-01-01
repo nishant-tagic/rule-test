@@ -18,19 +18,26 @@ Complete automated workflow for TATA AIG Personal Accident insurance quotation A
 ├── occupation_mapper.py     # Occupation mapping logic
 ├── coverage_matcher.py      # Coverage rule matching logic
 ├── occupation_lookup.py     # Interactive occupation lookup
+├── bulk_test.py            # Bulk testing with multiple payloads
+├── test_payloads.json      # Sample bulk test file
+├── BULK_TESTING_GUIDE.md   # Bulk testing documentation
 ├── requirements.txt         # Dependencies
 ├── Occupation Master 1.xlsx # Occupation data (1,801 occupations)
 ├── ASGP_Coverage_Master_Day1_Sample_Draft_test_V4.xlsx # Coverage rules
 └── api_results/            # Generated results folder
-    └── session_YYYYMMDD_HHMMSS/
-        ├── 01_token_request.json
-        ├── 01_token_response.json
-        ├── 02_api_request.json
-        ├── 02_api_response.json
-        ├── 03_occupation_mappings.json
-        ├── 04_coverage_matching.json
-        ├── 05_detailed_report.md
-        └── 06_detailed_report.xlsx
+    ├── session_YYYYMMDD_HHMMSS/  # Individual test session
+    │   ├── 01_token_request.json
+    │   ├── 01_token_response.json
+    │   ├── 02_api_request.json
+    │   ├── 02_api_response.json
+    │   ├── 03_occupation_mappings.json
+    │   ├── 04_coverage_matching.json
+    │   ├── 05_detailed_report.md
+    │   └── 06_detailed_report.xlsx
+    └── bulk_test_YYYYMMDD_HHMMSS/  # Bulk test results
+        ├── bulk_test_results.json
+        ├── bulk_test_summary.xlsx
+        └── bulk_test_summary.md
 ```
 
 ## 🚀 Usage
@@ -46,6 +53,14 @@ python complete_workflow.py
 source venv/bin/activate
 python complete_workflow.py Gujarat
 ```
+
+### Run Bulk Tests
+```bash
+source venv/bin/activate
+python bulk_test.py test_payloads.json
+```
+
+See [BULK_TESTING_GUIDE.md](BULK_TESTING_GUIDE.md) for detailed bulk testing documentation.
 
 ### Interactive Occupation Lookup
 ```bash
