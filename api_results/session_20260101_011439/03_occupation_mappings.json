@@ -1,0 +1,107 @@
+{
+  "timestamp": "2026-01-01T01:14:40.512849",
+  "mappings": [
+    {
+      "type": "proposer",
+      "input": "Accountant",
+      "result": {
+        "success": true,
+        "primary_match": {
+          "match_type": "fuzzy",
+          "confidence": 100,
+          "matched_occupation": "Certified Accountant",
+          "agp_classification": "A",
+          "input_occupation": "Accountant"
+        },
+        "input_occupation": "Accountant",
+        "alternative_matches": [
+          {
+            "match_type": "fuzzy",
+            "confidence": 100,
+            "matched_occupation": "Chartered Accountant",
+            "agp_classification": "A",
+            "input_occupation": "Accountant"
+          },
+          {
+            "match_type": "fuzzy",
+            "confidence": 100,
+            "matched_occupation": "Finance Manager / Advisor / Clerk / Accountant",
+            "agp_classification": "A",
+            "input_occupation": "Accountant"
+          },
+          {
+            "match_type": "fuzzy",
+            "confidence": 70,
+            "matched_occupation": "Business Consultant",
+            "agp_classification": "A",
+            "input_occupation": "Accountant"
+          },
+          {
+            "match_type": "fuzzy",
+            "confidence": 70,
+            "matched_occupation": "Computer Consultant",
+            "agp_classification": "A",
+            "input_occupation": "Accountant"
+          }
+        ]
+      }
+    },
+    {
+      "type": "member",
+      "relationship": "Self",
+      "input": "Agricultural Engineer",
+      "result": {
+        "success": true,
+        "primary_match": {
+          "match_type": "exact",
+          "confidence": 100,
+          "matched_occupation": "Agricultural Engineer",
+          "agp_classification": "B",
+          "input_occupation": "Agricultural Engineer"
+        },
+        "input_occupation": "Agricultural Engineer",
+        "alternative_matches": [
+          {
+            "match_type": "fuzzy",
+            "confidence": 84,
+            "matched_occupation": "Structural Engineer",
+            "agp_classification": "B",
+            "input_occupation": "Agricultural Engineer"
+          },
+          {
+            "match_type": "fuzzy",
+            "confidence": 81,
+            "matched_occupation": "Agricultural Machinery Driver",
+            "agp_classification": "D",
+            "input_occupation": "Agricultural Engineer"
+          }
+        ]
+      }
+    },
+    {
+      "type": "member",
+      "relationship": "Spouse",
+      "input": "Air Traffic Controller",
+      "result": {
+        "success": true,
+        "primary_match": {
+          "match_type": "exact",
+          "confidence": 100,
+          "matched_occupation": "Air Traffic Controller",
+          "agp_classification": "A",
+          "input_occupation": "Air Traffic Controller"
+        },
+        "input_occupation": "Air Traffic Controller",
+        "alternative_matches": [
+          {
+            "match_type": "fuzzy",
+            "confidence": 91,
+            "matched_occupation": "Air Traffic Control-Flight Operations Officer",
+            "agp_classification": "A",
+            "input_occupation": "Air Traffic Controller"
+          }
+        ]
+      }
+    }
+  ]
+}

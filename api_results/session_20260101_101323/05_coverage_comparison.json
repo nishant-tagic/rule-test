@@ -1,0 +1,2896 @@
+{
+  "timestamp": "2026-01-01T10:13:32.692150",
+  "comparison": {
+    "api_coverages_found": [],
+    "total_api_coverages": 0,
+    "addon_covers_details": [],
+    "rule_comparisons": [
+      {
+        "rule_id": 11.0,
+        "rule_score": 200.0,
+        "member_type": "Self",
+        "occupation_type": "Salaried",
+        "mandatory": {
+          "expected": [
+            "PA02",
+            "PA08",
+            "PA01",
+            "PA03"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA02",
+            "PA08",
+            "PA01",
+            "PA03"
+          ],
+          "count_expected": 4,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA02",
+              "name": "Permanent Total Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA08",
+              "name": "In-patient accidental hospitalization expenses",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA01",
+              "name": "Accidental Death",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA03",
+              "name": "Permanent Partial Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        },
+        "optional": {
+          "expected": [
+            "PA44",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA49",
+            "PA47"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA44",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA49",
+            "PA47"
+          ],
+          "count_expected": 9,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA44",
+              "name": "Student Assistance Program",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA46",
+              "name": "Home assesment",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA50",
+              "name": "Second Opinion services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA42",
+              "name": "Academy sessions for Dependent children",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA48",
+              "name": "Funeral assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA43",
+              "name": "Family financial counselling",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA45",
+              "name": "Disability management",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA49",
+              "name": "Legal Assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA47",
+              "name": "Emergency accident services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        }
+      },
+      {
+        "rule_id": 17.0,
+        "rule_score": 200.0,
+        "member_type": "Self",
+        "occupation_type": "Salaried",
+        "mandatory": {
+          "expected": [
+            "PA13",
+            "PA03",
+            "PA02",
+            "PA12",
+            "PA08",
+            "PA01"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA13",
+            "PA08",
+            "PA03",
+            "PA02",
+            "PA12",
+            "PA01"
+          ],
+          "count_expected": 6,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA13",
+              "name": "Emergency Air Ambulance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA03",
+              "name": "Permanent Partial Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA02",
+              "name": "Permanent Total Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA12",
+              "name": "Emergency Road Ambulance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA08",
+              "name": "In-patient accidental hospitalization expenses",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA01",
+              "name": "Accidental Death",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        },
+        "optional": {
+          "expected": [
+            "PA44",
+            "PA11",
+            "PA47",
+            "PA04",
+            "PA28",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA10",
+            "PA49",
+            "PA34"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA44",
+            "PA11",
+            "PA47",
+            "PA04",
+            "PA28",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA10",
+            "PA49",
+            "PA34"
+          ],
+          "count_expected": 14,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA44",
+              "name": "Student Assistance Program",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA11",
+              "name": "Loan shield",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA47",
+              "name": "Emergency accident services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA04",
+              "name": "Temporary Total Disability (Linked to income)",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA28",
+              "name": "Adventure Sports",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA46",
+              "name": "Home assesment",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA50",
+              "name": "Second Opinion services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA42",
+              "name": "Academy sessions for Dependent children",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA48",
+              "name": "Funeral assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA43",
+              "name": "Family financial counselling",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA45",
+              "name": "Disability management",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA10",
+              "name": "Child Education Benefit",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA49",
+              "name": "Legal Assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA34",
+              "name": "EMI Protect",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        }
+      },
+      {
+        "rule_id": 18.0,
+        "rule_score": 200.0,
+        "member_type": "Self",
+        "occupation_type": "Salaried",
+        "mandatory": {
+          "expected": [
+            "PA13",
+            "PA03",
+            "PA02",
+            "PA12",
+            "PA16",
+            "PA14",
+            "PA15",
+            "PA08",
+            "PA01",
+            "PA09"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA13",
+            "PA03",
+            "PA02",
+            "PA12",
+            "PA16",
+            "PA14",
+            "PA15",
+            "PA08",
+            "PA01",
+            "PA09"
+          ],
+          "count_expected": 10,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA13",
+              "name": "Emergency Air Ambulance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA03",
+              "name": "Permanent Partial Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA02",
+              "name": "Permanent Total Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA12",
+              "name": "Emergency Road Ambulance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA16",
+              "name": "Burns",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA14",
+              "name": "Cost of External Medical Aid",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA15",
+              "name": "Fracture",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA08",
+              "name": "In-patient accidental hospitalization expenses",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA01",
+              "name": "Accidental Death",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA09",
+              "name": "Coma Benefit",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        },
+        "optional": {
+          "expected": [
+            "PA44",
+            "PA11",
+            "PA47",
+            "PA04",
+            "PA28",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA10",
+            "PA49",
+            "PA34"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA44",
+            "PA11",
+            "PA47",
+            "PA04",
+            "PA28",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA10",
+            "PA49",
+            "PA34"
+          ],
+          "count_expected": 14,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA44",
+              "name": "Student Assistance Program",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA11",
+              "name": "Loan shield",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA47",
+              "name": "Emergency accident services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA04",
+              "name": "Temporary Total Disability (Linked to income)",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA28",
+              "name": "Adventure Sports",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA46",
+              "name": "Home assesment",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA50",
+              "name": "Second Opinion services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA42",
+              "name": "Academy sessions for Dependent children",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA48",
+              "name": "Funeral assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA43",
+              "name": "Family financial counselling",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA45",
+              "name": "Disability management",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA10",
+              "name": "Child Education Benefit",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA49",
+              "name": "Legal Assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA34",
+              "name": "EMI Protect",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        }
+      },
+      {
+        "rule_id": 7.0,
+        "rule_score": 100.0,
+        "member_type": "Self",
+        "occupation_type": "Salaried",
+        "mandatory": {
+          "expected": [
+            "PA02",
+            "PA08",
+            "PA01",
+            "PA03"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA02",
+            "PA08",
+            "PA01",
+            "PA03"
+          ],
+          "count_expected": 4,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA02",
+              "name": "Permanent Total Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA08",
+              "name": "In-patient accidental hospitalization expenses",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA01",
+              "name": "Accidental Death",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA03",
+              "name": "Permanent Partial Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        },
+        "optional": {
+          "expected": [
+            "PA44",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA49",
+            "PA47"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA44",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA49",
+            "PA47"
+          ],
+          "count_expected": 9,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA44",
+              "name": "Student Assistance Program",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA46",
+              "name": "Home assesment",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA50",
+              "name": "Second Opinion services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA42",
+              "name": "Academy sessions for Dependent children",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA48",
+              "name": "Funeral assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA43",
+              "name": "Family financial counselling",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA45",
+              "name": "Disability management",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA49",
+              "name": "Legal Assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA47",
+              "name": "Emergency accident services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        }
+      },
+      {
+        "rule_id": 8.0,
+        "rule_score": 100.0,
+        "member_type": "Self",
+        "occupation_type": "Salaried",
+        "mandatory": {
+          "expected": [
+            "PA03",
+            "PA02",
+            "PA12",
+            "PA08",
+            "PA01"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA08",
+            "PA03",
+            "PA02",
+            "PA12",
+            "PA01"
+          ],
+          "count_expected": 5,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA03",
+              "name": "Permanent Partial Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA02",
+              "name": "Permanent Total Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA12",
+              "name": "Emergency Road Ambulance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA08",
+              "name": "In-patient accidental hospitalization expenses",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA01",
+              "name": "Accidental Death",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        },
+        "optional": {
+          "expected": [
+            "PA44",
+            "PA11",
+            "PA47",
+            "PA04",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA10",
+            "PA49",
+            "PA34"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA44",
+            "PA11",
+            "PA47",
+            "PA04",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA10",
+            "PA49",
+            "PA34"
+          ],
+          "count_expected": 13,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA44",
+              "name": "Student Assistance Program",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA11",
+              "name": "Loan shield",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA47",
+              "name": "Emergency accident services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA04",
+              "name": "Temporary Total Disability (Linked to income)",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA46",
+              "name": "Home assesment",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA50",
+              "name": "Second Opinion services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA42",
+              "name": "Academy sessions for Dependent children",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA48",
+              "name": "Funeral assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA43",
+              "name": "Family financial counselling",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA45",
+              "name": "Disability management",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA10",
+              "name": "Child Education Benefit",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA49",
+              "name": "Legal Assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA34",
+              "name": "EMI Protect",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        }
+      },
+      {
+        "rule_id": 9.0,
+        "rule_score": 100.0,
+        "member_type": "Self",
+        "occupation_type": "Salaried",
+        "mandatory": {
+          "expected": [
+            "PA13",
+            "PA07",
+            "PA03",
+            "PA02",
+            "PA12",
+            "PA40",
+            "PA08",
+            "PA01"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA13",
+            "PA07",
+            "PA03",
+            "PA02",
+            "PA12",
+            "PA40",
+            "PA08",
+            "PA01"
+          ],
+          "count_expected": 8,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA13",
+              "name": "Emergency Air Ambulance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA07",
+              "name": "Out-patient accidental expenses (Road Accidents)",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA03",
+              "name": "Permanent Partial Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA02",
+              "name": "Permanent Total Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA12",
+              "name": "Emergency Road Ambulance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA40",
+              "name": "Personal effects Cover",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA08",
+              "name": "In-patient accidental hospitalization expenses",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA01",
+              "name": "Accidental Death",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        },
+        "optional": {
+          "expected": [
+            "PA44",
+            "PA11",
+            "PA47",
+            "PA04",
+            "PA28",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA10",
+            "PA49",
+            "PA34"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA44",
+            "PA11",
+            "PA47",
+            "PA04",
+            "PA28",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA10",
+            "PA49",
+            "PA34"
+          ],
+          "count_expected": 14,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA44",
+              "name": "Student Assistance Program",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA11",
+              "name": "Loan shield",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA47",
+              "name": "Emergency accident services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA04",
+              "name": "Temporary Total Disability (Linked to income)",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA28",
+              "name": "Adventure Sports",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA46",
+              "name": "Home assesment",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA50",
+              "name": "Second Opinion services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA42",
+              "name": "Academy sessions for Dependent children",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA48",
+              "name": "Funeral assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA43",
+              "name": "Family financial counselling",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA45",
+              "name": "Disability management",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA10",
+              "name": "Child Education Benefit",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA49",
+              "name": "Legal Assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA34",
+              "name": "EMI Protect",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        }
+      },
+      {
+        "rule_id": 10.0,
+        "rule_score": 100.0,
+        "member_type": "Self",
+        "occupation_type": "Salaried",
+        "mandatory": {
+          "expected": [
+            "PA13",
+            "PA07",
+            "PA33",
+            "PA03",
+            "PA02",
+            "PA12",
+            "PA40",
+            "PA16",
+            "PA14",
+            "PA15",
+            "PA08",
+            "PA01",
+            "PA09"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA13",
+            "PA07",
+            "PA33",
+            "PA03",
+            "PA02",
+            "PA12",
+            "PA40",
+            "PA16",
+            "PA14",
+            "PA15",
+            "PA08",
+            "PA01",
+            "PA09"
+          ],
+          "count_expected": 13,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA13",
+              "name": "Emergency Air Ambulance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA07",
+              "name": "Out-patient accidental expenses (Road Accidents)",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA33",
+              "name": "Accidental Hospitalization Daily Cash",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA03",
+              "name": "Permanent Partial Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA02",
+              "name": "Permanent Total Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA12",
+              "name": "Emergency Road Ambulance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA40",
+              "name": "Personal effects Cover",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA16",
+              "name": "Burns",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA14",
+              "name": "Cost of External Medical Aid",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA15",
+              "name": "Fracture",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA08",
+              "name": "In-patient accidental hospitalization expenses",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA01",
+              "name": "Accidental Death",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA09",
+              "name": "Coma Benefit",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        },
+        "optional": {
+          "expected": [
+            "PA44",
+            "PA11",
+            "PA47",
+            "PA04",
+            "PA28",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA10",
+            "PA49",
+            "PA34"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA44",
+            "PA11",
+            "PA47",
+            "PA04",
+            "PA28",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA10",
+            "PA49",
+            "PA34"
+          ],
+          "count_expected": 14,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA44",
+              "name": "Student Assistance Program",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA11",
+              "name": "Loan shield",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA47",
+              "name": "Emergency accident services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA04",
+              "name": "Temporary Total Disability (Linked to income)",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA28",
+              "name": "Adventure Sports",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA46",
+              "name": "Home assesment",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA50",
+              "name": "Second Opinion services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA42",
+              "name": "Academy sessions for Dependent children",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA48",
+              "name": "Funeral assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA43",
+              "name": "Family financial counselling",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA45",
+              "name": "Disability management",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA10",
+              "name": "Child Education Benefit",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA49",
+              "name": "Legal Assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA34",
+              "name": "EMI Protect",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        }
+      },
+      {
+        "rule_id": 179.0,
+        "rule_score": 200.0,
+        "member_type": "Spouse",
+        "occupation_type": "Self employed",
+        "mandatory": {
+          "expected": [
+            "PA02",
+            "PA08",
+            "PA01",
+            "PA03"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA02",
+            "PA08",
+            "PA01",
+            "PA03"
+          ],
+          "count_expected": 4,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA02",
+              "name": "Permanent Total Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA08",
+              "name": "In-patient accidental hospitalization expenses",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA01",
+              "name": "Accidental Death",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA03",
+              "name": "Permanent Partial Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        },
+        "optional": {
+          "expected": [
+            "PA44",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA49",
+            "PA47"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA44",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA49",
+            "PA47"
+          ],
+          "count_expected": 9,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA44",
+              "name": "Student Assistance Program",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA46",
+              "name": "Home assesment",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA50",
+              "name": "Second Opinion services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA42",
+              "name": "Academy sessions for Dependent children",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA48",
+              "name": "Funeral assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA43",
+              "name": "Family financial counselling",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA45",
+              "name": "Disability management",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA49",
+              "name": "Legal Assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA47",
+              "name": "Emergency accident services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        }
+      },
+      {
+        "rule_id": 185.0,
+        "rule_score": 200.0,
+        "member_type": "Spouse",
+        "occupation_type": "Self employed",
+        "mandatory": {
+          "expected": [
+            "PA13",
+            "PA03",
+            "PA02",
+            "PA12",
+            "PA08",
+            "PA01"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA13",
+            "PA08",
+            "PA03",
+            "PA02",
+            "PA12",
+            "PA01"
+          ],
+          "count_expected": 6,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA13",
+              "name": "Emergency Air Ambulance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA03",
+              "name": "Permanent Partial Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA02",
+              "name": "Permanent Total Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA12",
+              "name": "Emergency Road Ambulance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA08",
+              "name": "In-patient accidental hospitalization expenses",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA01",
+              "name": "Accidental Death",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        },
+        "optional": {
+          "expected": [
+            "PA44",
+            "PA11",
+            "PA47",
+            "PA04",
+            "PA28",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA10",
+            "PA49",
+            "PA34"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA44",
+            "PA11",
+            "PA47",
+            "PA04",
+            "PA28",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA10",
+            "PA49",
+            "PA34"
+          ],
+          "count_expected": 14,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA44",
+              "name": "Student Assistance Program",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA11",
+              "name": "Loan shield",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA47",
+              "name": "Emergency accident services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA04",
+              "name": "Temporary Total Disability (Linked to income)",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA28",
+              "name": "Adventure Sports",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA46",
+              "name": "Home assesment",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA50",
+              "name": "Second Opinion services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA42",
+              "name": "Academy sessions for Dependent children",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA48",
+              "name": "Funeral assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA43",
+              "name": "Family financial counselling",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA45",
+              "name": "Disability management",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA10",
+              "name": "Child Education Benefit",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA49",
+              "name": "Legal Assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA34",
+              "name": "EMI Protect",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        }
+      },
+      {
+        "rule_id": 186.0,
+        "rule_score": 200.0,
+        "member_type": "Spouse",
+        "occupation_type": "Self employed",
+        "mandatory": {
+          "expected": [
+            "PA13",
+            "PA03",
+            "PA02",
+            "PA12",
+            "PA16",
+            "PA14",
+            "PA15",
+            "PA08",
+            "PA01",
+            "PA09"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA13",
+            "PA03",
+            "PA02",
+            "PA12",
+            "PA16",
+            "PA14",
+            "PA15",
+            "PA08",
+            "PA01",
+            "PA09"
+          ],
+          "count_expected": 10,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA13",
+              "name": "Emergency Air Ambulance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA03",
+              "name": "Permanent Partial Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA02",
+              "name": "Permanent Total Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA12",
+              "name": "Emergency Road Ambulance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA16",
+              "name": "Burns",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA14",
+              "name": "Cost of External Medical Aid",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA15",
+              "name": "Fracture",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA08",
+              "name": "In-patient accidental hospitalization expenses",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA01",
+              "name": "Accidental Death",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA09",
+              "name": "Coma Benefit",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        },
+        "optional": {
+          "expected": [
+            "PA44",
+            "PA11",
+            "PA47",
+            "PA04",
+            "PA28",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA10",
+            "PA49",
+            "PA34"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA44",
+            "PA11",
+            "PA47",
+            "PA04",
+            "PA28",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA10",
+            "PA49",
+            "PA34"
+          ],
+          "count_expected": 14,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA44",
+              "name": "Student Assistance Program",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA11",
+              "name": "Loan shield",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA47",
+              "name": "Emergency accident services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA04",
+              "name": "Temporary Total Disability (Linked to income)",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA28",
+              "name": "Adventure Sports",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA46",
+              "name": "Home assesment",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA50",
+              "name": "Second Opinion services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA42",
+              "name": "Academy sessions for Dependent children",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA48",
+              "name": "Funeral assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA43",
+              "name": "Family financial counselling",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA45",
+              "name": "Disability management",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA10",
+              "name": "Child Education Benefit",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA49",
+              "name": "Legal Assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA34",
+              "name": "EMI Protect",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        }
+      },
+      {
+        "rule_id": 175.0,
+        "rule_score": 100.0,
+        "member_type": "Spouse",
+        "occupation_type": "Self employed",
+        "mandatory": {
+          "expected": [
+            "PA02",
+            "PA08",
+            "PA01",
+            "PA03"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA02",
+            "PA08",
+            "PA01",
+            "PA03"
+          ],
+          "count_expected": 4,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA02",
+              "name": "Permanent Total Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA08",
+              "name": "In-patient accidental hospitalization expenses",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA01",
+              "name": "Accidental Death",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA03",
+              "name": "Permanent Partial Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        },
+        "optional": {
+          "expected": [
+            "PA44",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA49",
+            "PA47"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA44",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA49",
+            "PA47"
+          ],
+          "count_expected": 9,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA44",
+              "name": "Student Assistance Program",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA46",
+              "name": "Home assesment",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA50",
+              "name": "Second Opinion services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA42",
+              "name": "Academy sessions for Dependent children",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA48",
+              "name": "Funeral assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA43",
+              "name": "Family financial counselling",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA45",
+              "name": "Disability management",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA49",
+              "name": "Legal Assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA47",
+              "name": "Emergency accident services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        }
+      },
+      {
+        "rule_id": 176.0,
+        "rule_score": 100.0,
+        "member_type": "Spouse",
+        "occupation_type": "Self employed",
+        "mandatory": {
+          "expected": [
+            "PA03",
+            "PA02",
+            "PA12",
+            "PA08",
+            "PA01"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA08",
+            "PA03",
+            "PA02",
+            "PA12",
+            "PA01"
+          ],
+          "count_expected": 5,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA03",
+              "name": "Permanent Partial Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA02",
+              "name": "Permanent Total Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA12",
+              "name": "Emergency Road Ambulance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA08",
+              "name": "In-patient accidental hospitalization expenses",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA01",
+              "name": "Accidental Death",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        },
+        "optional": {
+          "expected": [
+            "PA44",
+            "PA11",
+            "PA47",
+            "PA04",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA10",
+            "PA49",
+            "PA34"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA44",
+            "PA11",
+            "PA47",
+            "PA04",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA10",
+            "PA49",
+            "PA34"
+          ],
+          "count_expected": 13,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA44",
+              "name": "Student Assistance Program",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA11",
+              "name": "Loan shield",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA47",
+              "name": "Emergency accident services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA04",
+              "name": "Temporary Total Disability (Linked to income)",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA46",
+              "name": "Home assesment",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA50",
+              "name": "Second Opinion services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA42",
+              "name": "Academy sessions for Dependent children",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA48",
+              "name": "Funeral assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA43",
+              "name": "Family financial counselling",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA45",
+              "name": "Disability management",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA10",
+              "name": "Child Education Benefit",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA49",
+              "name": "Legal Assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA34",
+              "name": "EMI Protect",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        }
+      },
+      {
+        "rule_id": 177.0,
+        "rule_score": 100.0,
+        "member_type": "Spouse",
+        "occupation_type": "Self employed",
+        "mandatory": {
+          "expected": [
+            "PA13",
+            "PA07",
+            "PA03",
+            "PA02",
+            "PA12",
+            "PA40",
+            "PA08",
+            "PA01"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA13",
+            "PA07",
+            "PA03",
+            "PA02",
+            "PA12",
+            "PA40",
+            "PA08",
+            "PA01"
+          ],
+          "count_expected": 8,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA13",
+              "name": "Emergency Air Ambulance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA07",
+              "name": "Out-patient accidental expenses (Road Accidents)",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA03",
+              "name": "Permanent Partial Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA02",
+              "name": "Permanent Total Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA12",
+              "name": "Emergency Road Ambulance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA40",
+              "name": "Personal effects Cover",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA08",
+              "name": "In-patient accidental hospitalization expenses",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA01",
+              "name": "Accidental Death",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        },
+        "optional": {
+          "expected": [
+            "PA44",
+            "PA11",
+            "PA47",
+            "PA04",
+            "PA28",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA10",
+            "PA49",
+            "PA34"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA44",
+            "PA11",
+            "PA47",
+            "PA04",
+            "PA28",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA10",
+            "PA49",
+            "PA34"
+          ],
+          "count_expected": 14,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA44",
+              "name": "Student Assistance Program",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA11",
+              "name": "Loan shield",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA47",
+              "name": "Emergency accident services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA04",
+              "name": "Temporary Total Disability (Linked to income)",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA28",
+              "name": "Adventure Sports",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA46",
+              "name": "Home assesment",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA50",
+              "name": "Second Opinion services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA42",
+              "name": "Academy sessions for Dependent children",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA48",
+              "name": "Funeral assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA43",
+              "name": "Family financial counselling",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA45",
+              "name": "Disability management",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA10",
+              "name": "Child Education Benefit",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA49",
+              "name": "Legal Assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA34",
+              "name": "EMI Protect",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        }
+      },
+      {
+        "rule_id": 178.0,
+        "rule_score": 100.0,
+        "member_type": "Spouse",
+        "occupation_type": "Self employed",
+        "mandatory": {
+          "expected": [
+            "PA13",
+            "PA07",
+            "PA33",
+            "PA03",
+            "PA02",
+            "PA12",
+            "PA40",
+            "PA16",
+            "PA14",
+            "PA15",
+            "PA08",
+            "PA01",
+            "PA09"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA13",
+            "PA07",
+            "PA33",
+            "PA03",
+            "PA02",
+            "PA12",
+            "PA40",
+            "PA16",
+            "PA14",
+            "PA15",
+            "PA08",
+            "PA01",
+            "PA09"
+          ],
+          "count_expected": 13,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA13",
+              "name": "Emergency Air Ambulance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA07",
+              "name": "Out-patient accidental expenses (Road Accidents)",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA33",
+              "name": "Accidental Hospitalization Daily Cash",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA03",
+              "name": "Permanent Partial Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA02",
+              "name": "Permanent Total Disability",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA12",
+              "name": "Emergency Road Ambulance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA40",
+              "name": "Personal effects Cover",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA16",
+              "name": "Burns",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA14",
+              "name": "Cost of External Medical Aid",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA15",
+              "name": "Fracture",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA08",
+              "name": "In-patient accidental hospitalization expenses",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA01",
+              "name": "Accidental Death",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA09",
+              "name": "Coma Benefit",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        },
+        "optional": {
+          "expected": [
+            "PA44",
+            "PA11",
+            "PA47",
+            "PA04",
+            "PA28",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA10",
+            "PA49",
+            "PA34"
+          ],
+          "in_response": [],
+          "missing": [
+            "PA44",
+            "PA11",
+            "PA47",
+            "PA04",
+            "PA28",
+            "PA46",
+            "PA50",
+            "PA42",
+            "PA48",
+            "PA43",
+            "PA45",
+            "PA10",
+            "PA49",
+            "PA34"
+          ],
+          "count_expected": 14,
+          "count_found": 0,
+          "match_percentage": 0.0,
+          "details": [
+            {
+              "code": "PA44",
+              "name": "Student Assistance Program",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA11",
+              "name": "Loan shield",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA47",
+              "name": "Emergency accident services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA04",
+              "name": "Temporary Total Disability (Linked to income)",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA28",
+              "name": "Adventure Sports",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA46",
+              "name": "Home assesment",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA50",
+              "name": "Second Opinion services",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA42",
+              "name": "Academy sessions for Dependent children",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA48",
+              "name": "Funeral assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA43",
+              "name": "Family financial counselling",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA45",
+              "name": "Disability management",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA10",
+              "name": "Child Education Benefit",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA49",
+              "name": "Legal Assistance",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            },
+            {
+              "code": "PA34",
+              "name": "EMI Protect",
+              "found_in_response": false,
+              "api_details": [],
+              "total_premium": 0
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "timestamp": "2026-01-01T10:23:11.013598",
+  "url": "https://bolt-api-dev.tataaig.com/quotation/pa/create",
+  "headers": {
+    "accept": "application/json, text/plain, */*",
+    "content-type": "application/json",
+    "authorization": "eyJraWQiOiJPN0RIMkhcLzIwR2R3dERXUXRheSszSU5VREdSMVgyd05BNjhlM2tQTEl5bz0iLCJhbGciOiJSUzI1NiJ9.eyJzdWIiOiIzYmxtM3VsbXJubnV1b2R2dDEzZWtoNjlrbyIsInRva2VuX3VzZSI6ImFjY2VzcyIsInNjb3BlIjoiaHR0cHM6XC9cL3VhdGFwaWd3LnRhdGFhaWcuY29tXC93cml0ZSIsImF1dGhfdGltZSI6MTc2NzI0MzE5MSwiaXNzIjoiaHR0cHM6XC9cL2NvZ25pdG8taWRwLmFwLXNvdXRoLTEuYW1hem9uYXdzLmNvbVwvYXAtc291dGgtMV9YSEplZnVqaHEiLCJleHAiOjE3NjcyNDQ5OTEsImlhdCI6MTc2NzI0MzE5MSwidmVyc2lvbiI6MiwianRpIjoiMjBmZDk2OWMtMjdlYi00MDEzLTlkODMtZWQxMzY1ZjA4YzMzIiwiY2xpZW50X2lkIjoiM2JsbTN1bG1ybm51dW9kdnQxM2VraDY5a28ifQ.w29Q5FPTe6Bk9nC6MBMLxtA1aZl7kQPB7KC18tOQJ62f_inSuO2jZrySfBvEfYHBqqLGV2BqGGjgBy0gTugzX5D70TmhRgG2psjEkJPCR44w9yi70PISiDXSpI3_tTcwA2dD7mnzIoON4V0GWgnL-Gt5IpZE7PLGy7BeTF3vfeuN_3p7HScmRWp0FxQKB5_R614e45p9-ceZrvPfM9n6D7x8wSBFcw4D6DPrxCbKACVzz7nf-ZQvcWjhN6v2wtsTY-LzCRfOeRNftbuMukXysyl33oM9qBQAT5mU7wH0tzOK61oG018VsqTH8Q2h2rw7A1POYKqMRufNdAi4iHRprA",
+    "origin": "https://dev10bn.tataaig.com"
+  },
+  "payload": {
+    "lob": "PA",
+    "source": "TATA-AIG",
+    "businessType": "New Business",
+    "prevPolicyEndDate": "",
+    "portability": false,
+    "tenure": 5,
+    "typeOfProduct": "Retail",
+    "isEmployee": false,
+    "goGreen": false,
+    "solId": "",
+    "producerCode": "8826000979",
+    "producerType": "Agency",
+    "ipAddress": "1.2.3.4",
+    "isExistingCustomer": false,
+    "branchLocation": "MUMBAI",
+    "loginEmail": "",
+    "policyStartDate": "10/11/2025",
+    "policyEndDate": "10/11/2026",
+    "proposer": {
+      "address": {
+        "pincode": "400042"
+      },
+      "occupation": "Accountant",
+      "annualIncome": 1000000
+    },
+    "memberDetails": [
+      {
+        "dob": "02/01/2007",
+        "relationship": "Self",
+        "gender": "Male",
+        "occupation": "Airport - Baggage Handler",
+        "employmentType": "Salaried",
+        "annualIncome": 1000000
+      },
+      {
+        "dob": "01/01/1956",
+        "relationship": "Spouse",
+        "gender": "Female",
+        "occupation": "Basket Maker",
+        "employmentType": "Self employed",
+        "annualIncome": 1000000
+      }
+    ]
+  }
+}

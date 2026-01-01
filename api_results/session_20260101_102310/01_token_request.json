@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-01-01T10:23:11.011613",
+  "url": "https://uatapigw-tataaig.auth.ap-south-1.amazoncognito.com/oauth2/token",
+  "headers": {
+    "Content-Type": "application/x-www-form-urlencoded",
+    "Cookie": "XSRF-TOKEN=739edd56-bf4a-4613-a7f7-da526d88be43"
+  },
+  "data": {
+    "grant_type": "client_credentials",
+    "scope": "https://uatapigw.tataaig.com/write",
+    "client_id": "3blm3ulmrnnuuodvt13ekh69ko",
+    "client_secret": "1t0v85ge46qquj16accnpt69dg4tgtvi9io9a7cpqat6ec6d1rgs"
+  }
+}
