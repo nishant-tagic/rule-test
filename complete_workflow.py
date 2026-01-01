@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """
 TATA AIG Complete API Workflow with Coverage Matching
-Flow: Token → API → Occupation Mapping → Coverage Matching → Markdown Report
+Flow: Token → API → Occupation Mapping → Coverage Matching → Markdown Report → Excel Report
 Supports multiple matching rules with Rule Score prioritization
 """
 
 import requests
 import json
 import os
+import pandas as pd
 from datetime import datetime
 from occupation_mapper import OccupationMapper
 from coverage_matcher import CoverageMatcher
@@ -290,6 +291,497 @@ class CompleteWorkflow:
         print(f"✅ Report saved: {report_path}")
         
         return report
+    
+    def step6_generate_excel_report(self, payload, api_response):
+        """Step 6: Generate detailed Excel report"""
+        
+        print("\n" + "="*60)
+        print("📊 STEP 6: Generating Excel Report")
+        print("="*60)
+        
+        from openpyxl import Workbook
+        from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
+        from openpyxl.utils import get_column_letter
+        
+        wb = Workbook()
+        wb.remove(wb.active)  # Remove default sheet
+        
+        # Sheet 1: Summary
+        ws_summary = wb.create_sheet("Summary")
+        self._build_summary_sheet(ws_summary, payload, api_response)
+        
+        # Sheet 2: API Response Details
+        ws_api = wb.create_sheet("API Response")
+        self._build_api_response_sheet(ws_api, api_response)
+        
+        # Sheet 3: Occupation Mappings
+        ws_occ = wb.create_sheet("Occupation Mappings")
+        self._build_occupation_sheet(ws_occ)
+        
+        # Sheet 4: Expected Coverage Rules
+        ws_expected = wb.create_sheet("Expected Coverage")
+        self._build_expected_coverage_sheet(ws_expected)
+        
+        # Sheet 5: Coverage Comparison
+        ws_comparison = wb.create_sheet("Coverage Comparison")
+        self._build_comparison_sheet(ws_comparison, api_response)
+        
+        # Sheet 6: Premium Breakup
+        ws_premium = wb.create_sheet("Premium Breakup")
+        self._build_premium_sheet(ws_premium, api_response)
+        
+        # Save Excel file
+        excel_path = os.path.join(self.session_folder, "06_detailed_report.xlsx")
+        wb.save(excel_path)
+        
+        print(f"✅ Excel Report saved: {excel_path}")
+        
+        return excel_path
+    
+    def _build_summary_sheet(self, ws, payload, api_response):
+        """Build summary sheet"""
+        from openpyxl.styles import Font, PatternFill, Alignment
+        
+        # Title
+        ws['A1'] = 'TATA AIG API Test Report - Summary'
+        ws['A1'].font = Font(size=16, bold=True)
+        ws.merge_cells('A1:D1')
+        
+        # Timestamp
+        ws['A2'] = f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}"
+        ws['A3'] = f"Session: {self.session_folder}"
+        
+        # Summary metrics
+        row = 5
+        ws[f'A{row}'] = 'Metric'
+        ws[f'B{row}'] = 'Value'
+        ws[f'A{row}'].font = Font(bold=True)
+        ws[f'B{row}'].font = Font(bold=True)
+        ws[f'A{row}'].fill = PatternFill(start_color='366092', end_color='366092', fill_type='solid')
+        ws[f'B{row}'].fill = PatternFill(start_color='366092', end_color='366092', fill_type='solid')
+        ws[f'A{row}'].font = Font(bold=True, color='FFFFFF')
+        ws[f'B{row}'].font = Font(bold=True, color='FFFFFF')
+        
+        row += 1
+        coverage = self.workflow_data.get('coverage_matching', {})
+        
+        metrics = [
+            ('API Status', '✅ Success' if self.workflow_data.get('api', {}).get('status') == 'success' else '❌ Failed'),
+            ('Response Time', f"{self.workflow_data.get('api', {}).get('response_time', 0):.2f}s"),
+            ('Primary AGP', self.workflow_data.get('primary_agp', 'N/A')),
+            ('State', self.workflow_data.get('state') or 'Any'),
+            ('Channel', payload.get('producerType', 'N/A')),
+            ('Matching Rules', f"{coverage.get('total_matching_rules', 0)}/{coverage.get('total_rules_checked', 0)}"),
+            ('Highest Score', str(coverage.get('highest_rule_score', 'N/A'))),
+        ]
+        
+        for metric, value in metrics:
+            ws[f'A{row}'] = metric
+            ws[f'B{row}'] = value
+            row += 1
+        
+        # Members info
+        row += 1
+        ws[f'A{row}'] = 'Members'
+        ws[f'A{row}'].font = Font(bold=True)
+        row += 1
+        
+        for member in payload.get('memberDetails', []):
+            age = self.coverage_matcher.calculate_age(member.get('dob', ''))
+            ws[f'A{row}'] = f"{member.get('relationship')} (Age {age})"
+            ws[f'B{row}'] = member.get('occupation', 'N/A')
+            row += 1
+        
+        # Auto-size columns
+        ws.column_dimensions['A'].width = 30
+        ws.column_dimensions['B'].width = 40
+    
+    def _build_api_response_sheet(self, ws, api_response):
+        """Build API response sheet"""
+        from openpyxl.styles import Font, PatternFill
+        
+        ws['A1'] = 'API Response Details'
+        ws['A1'].font = Font(size=14, bold=True)
+        ws.merge_cells('A1:D1')
+        
+        row = 3
+        if api_response and isinstance(api_response, dict):
+            ws[f'A{row}'] = 'Status Code'
+            ws[f'B{row}'] = api_response.get('statusCode', 'N/A')
+            row += 1
+            ws[f'A{row}'] = 'Message'
+            ws[f'B{row}'] = api_response.get('message', 'N/A')
+            row += 2
+            
+            inner_data = api_response.get('data', {})
+            if isinstance(inner_data, dict):
+                quotes = inner_data.get('quotes', [])
+                if quotes:
+                    quote = quotes[0]
+                    
+                    ws[f'A{row}'] = 'Quote Details'
+                    ws[f'A{row}'].font = Font(bold=True, size=12)
+                    row += 1
+                    
+                    ws[f'A{row}'] = 'Field'
+                    ws[f'B{row}'] = 'Value'
+                    ws[f'A{row}'].font = Font(bold=True)
+                    ws[f'B{row}'].font = Font(bold=True)
+                    ws[f'A{row}'].fill = PatternFill(start_color='366092', end_color='366092', fill_type='solid')
+                    ws[f'B{row}'].fill = PatternFill(start_color='366092', end_color='366092', fill_type='solid')
+                    ws[f'A{row}'].font = Font(bold=True, color='FFFFFF')
+                    ws[f'B{row}'].font = Font(bold=True, color='FFFFFF')
+                    row += 1
+                    
+                    quote_fields = [
+                        ('Quote Number', quote.get('quoteNo', 'N/A')),
+                        ('Product Code', quote.get('productCode', 'N/A')),
+                        ('Product Name', quote.get('productName', 'N/A')),
+                        ('Plan Type', quote.get('planType', 'N/A')),
+                        ('Tenure', f"{quote.get('tenure', 'N/A')} years"),
+                        ('Total Premium', f"₹{quote.get('premium', 0):,.2f}"),
+                        ('Is Finalized', str(quote.get('isFinalize', False))),
+                    ]
+                    
+                    for field, value in quote_fields:
+                        ws[f'A{row}'] = field
+                        ws[f'B{row}'] = value
+                        row += 1
+        
+        ws.column_dimensions['A'].width = 30
+        ws.column_dimensions['B'].width = 50
+    
+    def _build_occupation_sheet(self, ws):
+        """Build occupation mappings sheet"""
+        from openpyxl.styles import Font, PatternFill
+        from openpyxl.utils import get_column_letter
+        
+        ws['A1'] = 'Occupation Mappings'
+        ws['A1'].font = Font(size=14, bold=True)
+        ws.merge_cells('A1:G1')
+        
+        # Headers
+        row = 3
+        headers = ['Type', 'Relationship', 'Input Occupation', 'Matched Occupation', 'AGP', 'Match Type', 'Confidence']
+        for col, header in enumerate(headers, 1):
+            cell = ws.cell(row=row, column=col)
+            cell.value = header
+            cell.font = Font(bold=True, color='FFFFFF')
+            cell.fill = PatternFill(start_color='366092', end_color='366092', fill_type='solid')
+        
+        # Data
+        row += 1
+        mappings = self.workflow_data.get('occupation_mappings', [])
+        for mapping in mappings:
+            m_type = mapping.get('type', 'N/A')
+            rel = mapping.get('relationship', 'N/A' if m_type == 'proposer' else 'N/A')
+            input_occ = mapping.get('input', 'N/A')
+            result = mapping.get('result', {})
+            
+            if result.get('success'):
+                pm = result.get('primary_match', {})
+                matched_occ = pm.get('matched_occupation', 'N/A')
+                agp = pm.get('agp_classification', 'N/A')
+                match_type = pm.get('match_type', 'N/A')
+                confidence = pm.get('confidence', 'N/A')
+            else:
+                matched_occ = 'No match'
+                agp = 'N/A'
+                match_type = 'N/A'
+                confidence = 'N/A'
+            
+            ws.cell(row=row, column=1).value = m_type
+            ws.cell(row=row, column=2).value = rel
+            ws.cell(row=row, column=3).value = input_occ
+            ws.cell(row=row, column=4).value = matched_occ
+            ws.cell(row=row, column=5).value = agp
+            ws.cell(row=row, column=6).value = match_type
+            ws.cell(row=row, column=7).value = confidence
+            row += 1
+        
+        # Auto-size columns
+        for col in range(1, 8):
+            ws.column_dimensions[get_column_letter(col)].width = 20
+    
+    def _build_expected_coverage_sheet(self, ws):
+        """Build expected coverage rules sheet"""
+        from openpyxl.styles import Font, PatternFill
+        from openpyxl.utils import get_column_letter
+        
+        ws['A1'] = 'Expected Coverage Rules'
+        ws['A1'].font = Font(size=14, bold=True)
+        ws.merge_cells('A1:J1')
+        
+        coverage = self.workflow_data.get('coverage_matching', {})
+        
+        if coverage.get('success') and coverage.get('matched_rules'):
+            # Headers
+            row = 3
+            headers = ['Member Type', 'Rule ID', 'Score', 'Occupation Type', 'AGP', 'Age Range', 
+                      'Income Range', 'Tenure', 'Mandatory Coverages', 'Optional Coverages']
+            for col, header in enumerate(headers, 1):
+                cell = ws.cell(row=row, column=col)
+                cell.value = header
+                cell.font = Font(bold=True, color='FFFFFF')
+                cell.fill = PatternFill(start_color='366092', end_color='366092', fill_type='solid')
+            
+            # Data
+            row += 1
+            for rule in coverage['matched_rules']:
+                mandatory_codes = ', '.join([d['code'] for d in rule['mandatory_coverage']['details']])
+                optional_codes = ', '.join([d['code'] for d in rule['optional_coverage']['details']])
+                
+                ws.cell(row=row, column=1).value = rule['member_type']
+                ws.cell(row=row, column=2).value = rule['rule_id']
+                ws.cell(row=row, column=3).value = rule['rule_score']
+                ws.cell(row=row, column=4).value = rule['occupation_type']
+                ws.cell(row=row, column=5).value = rule['risk_class']
+                ws.cell(row=row, column=6).value = rule['age_range']
+                ws.cell(row=row, column=7).value = rule['income_range']
+                ws.cell(row=row, column=8).value = rule['tenure_range']
+                ws.cell(row=row, column=9).value = mandatory_codes
+                ws.cell(row=row, column=10).value = optional_codes
+                row += 1
+        else:
+            ws['A3'] = 'No matching coverage rules found'
+        
+        # Auto-size columns
+        for col in range(1, 11):
+            ws.column_dimensions[get_column_letter(col)].width = 18
+    
+    def _build_comparison_sheet(self, ws, api_response):
+        """Build coverage comparison sheet"""
+        from openpyxl.styles import Font, PatternFill
+        from openpyxl.utils import get_column_letter
+        
+        ws['A1'] = 'Coverage Comparison: API vs Expected'
+        ws['A1'].font = Font(size=14, bold=True)
+        ws.merge_cells('A1:K1')
+        
+        coverage = self.workflow_data.get('coverage_matching', {})
+        
+        if not (api_response and isinstance(api_response, dict) and coverage.get('success') and coverage.get('matched_rules')):
+            ws['A3'] = 'Comparison not available'
+            return
+        
+        inner_data = api_response.get('data', {})
+        if not isinstance(inner_data, dict):
+            return
+        
+        quotes = inner_data.get('quotes', [])
+        if not quotes:
+            return
+        
+        quote = quotes[0]
+        addon_covers = quote.get('addonCovers', {})
+        
+        if not addon_covers:
+            return
+        
+        # Group addon covers
+        groups = {}
+        for cover_key, cover_data in addon_covers.items():
+            if '_G' in cover_key:
+                group_num = cover_key.split('_G')[1]
+                if group_num not in groups:
+                    groups[group_num] = {
+                        'rule_id': cover_data.get('ruleId'),
+                        'relationship': cover_data.get('relationship', 'Unknown'),
+                        'covers': []
+                    }
+                
+                cover_code = cover_key.split('_')[0] if '_' in cover_key else cover_key
+                groups[group_num]['covers'].append({
+                    'code': cover_code,
+                    'name': cover_data.get('name', 'N/A'),
+                    'is_mandatory': cover_data.get('isMandatory', False),
+                    'opted': cover_data.get('opted', False)
+                })
+        
+        # Create rules lookup
+        rules_lookup = {}
+        for rule in coverage.get('matched_rules', []):
+            rule_id_val = rule['rule_id']
+            # Skip rules with NaN rule_id
+            if pd.isna(rule_id_val):
+                continue
+            rule_id = str(int(rule_id_val))
+            rules_lookup[rule_id] = rule
+        
+        # Headers
+        row = 3
+        headers = ['Group', 'Relationship', 'Rule ID', 'Status', 'Mandatory Match', 'Mandatory Missing', 
+                  'Mandatory Extra', 'Optional Match', 'Optional Missing', 'Optional Extra', 'Overall Status']
+        for col, header in enumerate(headers, 1):
+            cell = ws.cell(row=row, column=col)
+            cell.value = header
+            cell.font = Font(bold=True, color='FFFFFF')
+            cell.fill = PatternFill(start_color='366092', end_color='366092', fill_type='solid')
+        
+        # Data
+        row += 1
+        for group_num in sorted(groups.keys(), key=lambda x: int(x)):
+            group_data = groups[group_num]
+            rule_id = str(int(group_data['rule_id'])) if group_data['rule_id'] else None
+            relationship = group_data['relationship']
+            
+            if rule_id and rule_id in rules_lookup:
+                rule = rules_lookup[rule_id]
+                
+                expected_mandatory = set([d['code'] for d in rule['mandatory_coverage']['details']])
+                expected_optional = set([d['code'] for d in rule['optional_coverage']['details']])
+                
+                actual_mandatory = set([c['code'] for c in group_data['covers'] if c['is_mandatory']])
+                actual_optional = set([c['code'] for c in group_data['covers'] if not c['is_mandatory']])
+                
+                mandatory_match = expected_mandatory & actual_mandatory
+                mandatory_missing = expected_mandatory - actual_mandatory
+                mandatory_extra = actual_mandatory - expected_mandatory
+                
+                optional_match = expected_optional & actual_optional
+                optional_missing = expected_optional - actual_optional
+                optional_extra = actual_optional - expected_optional
+                
+                mandatory_has_issues = bool(mandatory_missing or mandatory_extra)
+                optional_has_issues = bool(optional_missing or optional_extra)
+                
+                if not mandatory_has_issues and not optional_has_issues:
+                    overall_status = '✅ Perfect'
+                    fill_color = '90EE90'
+                elif mandatory_has_issues:
+                    overall_status = '⚠️ Mandatory Issues'
+                    fill_color = 'FFB6C1'
+                else:
+                    overall_status = 'ℹ️ Optional Issues'
+                    fill_color = 'FFFFE0'
+                
+                ws.cell(row=row, column=1).value = f"G{group_num}"
+                ws.cell(row=row, column=2).value = relationship
+                ws.cell(row=row, column=3).value = rule_id
+                ws.cell(row=row, column=4).value = 'Selected' if any(c['opted'] for c in group_data['covers']) else 'Available'
+                ws.cell(row=row, column=5).value = ', '.join(sorted(mandatory_match))
+                ws.cell(row=row, column=6).value = ', '.join(sorted(mandatory_missing)) if mandatory_missing else 'None'
+                ws.cell(row=row, column=7).value = ', '.join(sorted(mandatory_extra)) if mandatory_extra else 'None'
+                ws.cell(row=row, column=8).value = ', '.join(sorted(optional_match))
+                ws.cell(row=row, column=9).value = ', '.join(sorted(optional_missing)) if optional_missing else 'None'
+                ws.cell(row=row, column=10).value = ', '.join(sorted(optional_extra)) if optional_extra else 'None'
+                ws.cell(row=row, column=11).value = overall_status
+                
+                # Color code the overall status
+                ws.cell(row=row, column=11).fill = PatternFill(start_color=fill_color, end_color=fill_color, fill_type='solid')
+                
+                row += 1
+        
+        # Auto-size columns
+        for col in range(1, 12):
+            ws.column_dimensions[get_column_letter(col)].width = 20
+    
+    def _build_premium_sheet(self, ws, api_response):
+        """Build premium breakup sheet"""
+        from openpyxl.styles import Font, PatternFill
+        
+        ws['A1'] = 'Premium Breakup'
+        ws['A1'].font = Font(size=14, bold=True)
+        ws.merge_cells('A1:B1')
+        
+        if not (api_response and isinstance(api_response, dict)):
+            ws['A3'] = 'No premium data available'
+            return
+        
+        inner_data = api_response.get('data', {})
+        if not isinstance(inner_data, dict):
+            return
+        
+        quotes = inner_data.get('quotes', [])
+        if not quotes:
+            return
+        
+        quote = quotes[0]
+        premium_breakup = quote.get('premiumBreakup', {})
+        
+        if not premium_breakup:
+            ws['A3'] = 'No premium breakup available'
+            return
+        
+        # Headers
+        row = 3
+        ws[f'A{row}'] = 'Component'
+        ws[f'B{row}'] = 'Amount (₹)'
+        ws[f'A{row}'].font = Font(bold=True, color='FFFFFF')
+        ws[f'B{row}'].font = Font(bold=True, color='FFFFFF')
+        ws[f'A{row}'].fill = PatternFill(start_color='366092', end_color='366092', fill_type='solid')
+        ws[f'B{row}'].fill = PatternFill(start_color='366092', end_color='366092', fill_type='solid')
+        
+        # Main components
+        row += 1
+        components = [
+            ('Total Premium', premium_breakup.get('premium', 0)),
+            ('Base Premium', premium_breakup.get('basePremium', 0)),
+            ('Premium (without GST)', premium_breakup.get('premiumWithoutGST', 0)),
+            ('Addon Covers Premium', premium_breakup.get('addonCoversPremium', 0)),
+            ('Total Loading', premium_breakup.get('totalLoading', 0)),
+            ('Total Discount', premium_breakup.get('totalDiscount', 0)),
+            ('Adjustment Amount', premium_breakup.get('adjustmentAmount', 0)),
+        ]
+        
+        for component, amount in components:
+            ws[f'A{row}'] = component
+            ws[f'B{row}'] = f"{amount:,.2f}"
+            if component == 'Total Premium':
+                ws[f'A{row}'].font = Font(bold=True)
+                ws[f'B{row}'].font = Font(bold=True)
+            row += 1
+        
+        # Discounts
+        additional_discount = premium_breakup.get('additionalDiscount', {})
+        if additional_discount:
+            row += 1
+            ws[f'A{row}'] = 'Discounts'
+            ws[f'A{row}'].font = Font(bold=True, size=12)
+            row += 1
+            
+            ws[f'A{row}'] = 'Type'
+            ws[f'B{row}'] = 'Percentage'
+            ws[f'C{row}'] = 'Value (₹)'
+            ws[f'A{row}'].font = Font(bold=True)
+            ws[f'B{row}'].font = Font(bold=True)
+            ws[f'C{row}'].font = Font(bold=True)
+            row += 1
+            
+            for disc_type, disc_data in additional_discount.items():
+                if isinstance(disc_data, dict):
+                    ws[f'A{row}'] = disc_type.replace('_', ' ').title()
+                    ws[f'B{row}'] = f"{disc_data.get('percentage', 0)}%"
+                    ws[f'C{row}'] = f"{disc_data.get('value', 0):,.2f}"
+                    row += 1
+        
+        # Loadings
+        additional_loading = premium_breakup.get('additionalLoading', {})
+        if additional_loading:
+            row += 1
+            ws[f'A{row}'] = 'Loadings'
+            ws[f'A{row}'].font = Font(bold=True, size=12)
+            row += 1
+            
+            ws[f'A{row}'] = 'Type'
+            ws[f'B{row}'] = 'Percentage'
+            ws[f'C{row}'] = 'Value (₹)'
+            ws[f'A{row}'].font = Font(bold=True)
+            ws[f'B{row}'].font = Font(bold=True)
+            ws[f'C{row}'].font = Font(bold=True)
+            row += 1
+            
+            for load_type, load_data in additional_loading.items():
+                if isinstance(load_data, dict):
+                    ws[f'A{row}'] = load_type.replace('_', ' ').title()
+                    ws[f'B{row}'] = f"{load_data.get('percentage', 0)}%"
+                    ws[f'C{row}'] = f"{load_data.get('value', 0):,.2f}"
+                    row += 1
+        
+        # Auto-size columns
+        ws.column_dimensions['A'].width = 30
+        ws.column_dimensions['B'].width = 20
+        ws.column_dimensions['C'].width = 20
     
     def _build_markdown_report(self, payload, api_response):
         """Build the detailed markdown report"""
@@ -693,7 +1185,11 @@ class CompleteWorkflow:
                         # Create a lookup for matched rules by rule_id
                         rules_lookup = {}
                         for rule in coverage.get('matched_rules', []):
-                            rule_id = str(int(rule['rule_id']))  # Convert to string for comparison
+                            rule_id_val = rule['rule_id']
+                            # Skip rules with NaN rule_id
+                            if pd.isna(rule_id_val):
+                                continue
+                            rule_id = str(int(rule_id_val))  # Convert to string for comparison
                             rules_lookup[rule_id] = rule
                         
                         # Summary statistics
@@ -870,7 +1366,8 @@ class CompleteWorkflow:
 | `02_api_response.json` | Complete API response |
 | `03_occupation_mappings.json` | Occupation to AGP mappings |
 | `04_coverage_matching.json` | Coverage rule matching results |
-| `05_detailed_report.md` | This report |
+| `05_detailed_report.md` | This markdown report |
+| `06_detailed_report.xlsx` | Excel report with all details |
 
 ---
 
@@ -907,7 +1404,9 @@ class CompleteWorkflow:
                 "policyStartDate": "10/11/2025",
                 "policyEndDate": "10/11/2026",
                 "proposer": {
-                    "address": {"pincode": "400042"},
+                    "address": {
+                        "pincode": "400042"
+                    },
                     "occupation": "Accountant",
                     "annualIncome": 1000000
                 },
@@ -927,10 +1426,49 @@ class CompleteWorkflow:
                         "occupation": "Air Traffic Controller",
                         "employmentType": "Self employed",
                         "annualIncome": 1000000
+                    },{
+                        "dob": "01/01/2020",
+                        "relationship": "Son1",
+                        "gender": "Male",
+                        "occupation": "Toddler / Preschooler",
+                        "employmentType": "Home Maker/ Non Salaried",
+                        "annualIncome": 0
+                    },{
+                        "dob": "01/01/2020",
+                        "relationship": "Son2",
+                        "gender": "Male",
+                        "occupation": "Toddler / Preschooler",
+                        "employmentType": "Home Maker/ Non Salaried",
+                        "annualIncome": 0
+                    },
+                    {
+                        "dob": "01/01/2020",
+                        "relationship": "Son3",
+                        "gender": "Male",
+                        "occupation": "Toddler / Preschooler",
+                        "employmentType": "Home Maker/ Non Salaried",
+                        "annualIncome": 0
+                    },
+                    {
+                        "dob": "01/01/2020",
+                        "relationship": "Daughter1",
+                        "gender": "Female",
+                        "occupation": "Students",
+                        "employmentType": "Home Maker/ Non Salaried",
+                        "annualIncome": 0
+                    },
+                    {
+                        "dob": "01/01/2020",
+                        "relationship": "Daughter2",
+                        "gender": "Female",
+                        "occupation": "Students",
+                        "employmentType": "Home Maker/ Non Salaried",
+                        "annualIncome": 0
                     }
+                    
                 ]
             }
-        
+            
         # Step 1: Generate Token
         if not self.step1_generate_token():
             print("❌ Workflow failed at token generation")
@@ -945,15 +1483,19 @@ class CompleteWorkflow:
         # Step 4: Match Coverage
         coverage_result = self.step4_match_coverage(payload, member_agp_map)
         
-        # Step 5: Generate Markdown Report (removed comparison step)
+        # Step 5: Generate Markdown Report
         self.step5_generate_markdown_report(payload, api_response)
+        
+        # Step 6: Generate Excel Report
+        excel_path = self.step6_generate_excel_report(payload, api_response)
         
         # Final summary
         print("\n" + "="*60)
         print("🏁 WORKFLOW COMPLETED")
         print("="*60)
         print(f"📁 Results: {self.session_folder}")
-        print(f"📝 Report: {self.session_folder}/05_detailed_report.md")
+        print(f"📝 Markdown Report: {self.session_folder}/05_detailed_report.md")
+        print(f"📊 Excel Report: {excel_path}")
         
         return True
 

@@ -54,6 +54,32 @@ class CoverageMatcher:
             print(f"❌ Error loading data: {str(e)}")
             raise
     
+    def normalize_relationship(self, relationship):
+        """Normalize relationship names to match Excel Member_Type values
+        
+        Maps:
+        - Son, Son1, Son2, Son3, etc. -> Child
+        - Daughter, Daughter1, Daughter2, etc. -> Child
+        - Self -> Self
+        - Spouse -> Spouse
+        - Father, Mother, Father-in-law, Mother-in-law -> Parent (if needed)
+        """
+        if not relationship:
+            return relationship
+        
+        rel_lower = relationship.lower()
+        
+        # Map child relationships
+        if rel_lower.startswith('son') or rel_lower.startswith('daughter') or rel_lower == 'child':
+            return 'Child'
+        
+        # Map parent relationships (if needed in future)
+        if rel_lower in ['father', 'mother', 'father-in-law', 'mother-in-law']:
+            return 'Parent'
+        
+        # Keep Self and Spouse as-is (capitalize first letter)
+        return relationship.capitalize()
+    
     def calculate_age(self, dob_str):
         """Calculate age from DOB string (DD/MM/YYYY format)"""
         try:
@@ -137,16 +163,18 @@ class CoverageMatcher:
         else:
             matches['state'] = {'matched': True, 'expected': 'Any', 'actual': criteria['state']}
         
-        # Match channel
+        # Match channel - also include blank/empty channel values
         rule_channel = str(rule.get('channel', '')).strip()
         if rule_channel and rule_channel.lower() != 'nan':
+            # Rule has a specific channel - match if criteria channel matches OR rule channel is blank
             if criteria['channel'] and rule_channel.lower() == criteria['channel'].lower():
                 matches['channel'] = {'matched': True, 'expected': rule_channel, 'actual': criteria['channel']}
             else:
                 matches['channel'] = {'matched': False, 'expected': rule_channel, 'actual': criteria['channel']}
                 is_match = False
         else:
-            matches['channel'] = {'matched': True, 'expected': 'Any', 'actual': criteria['channel']}
+            # Rule has blank/empty channel - always matches (applies to all channels)
+            matches['channel'] = {'matched': True, 'expected': 'Any/Blank', 'actual': criteria['channel']}
         
         # Match business type
         rule_business = str(rule.get('business_type', '')).strip()
@@ -177,10 +205,12 @@ class CoverageMatcher:
         rule_member_type_lower = rule_member_type.lower() if rule_member_type and rule_member_type.lower() != 'nan' else ''
         
         # Find the target member for this rule (based on Member_Type)
+        # Use normalized relationship for matching
         target_member = None
         if rule_member_type_lower:
             for member in criteria['members']:
-                if member['relationship'].lower() == rule_member_type_lower:
+                normalized_rel = self.normalize_relationship(member['relationship'])
+                if normalized_rel.lower() == rule_member_type_lower:
                     target_member = member
                     break
         
@@ -462,7 +492,10 @@ class CoverageMatcher:
         member_coverage_status = {}
         for member in criteria['members']:
             relationship = member['relationship']
-            member_rules = [r for r in all_matching_rules if r['member_type'].lower() == relationship.lower()]
+            normalized_rel = self.normalize_relationship(relationship)
+            
+            # Find rules that match this member (using normalized relationship)
+            member_rules = [r for r in all_matching_rules if r['member_type'].lower() == normalized_rel.lower()]
             
             if member_rules:
                 member_coverage_status[relationship] = {
@@ -476,11 +509,11 @@ class CoverageMatcher:
                 # Find why no rules match for this member
                 reasons = []
                 if member['age'] is not None:
-                    # Check if age is out of range for any rules targeting this member type
+                    # Check if age is out of range for any rules targeting this member type (using normalized relationship)
                     age_issues = []
                     for _, rule in self.rules_df.iterrows():
                         rule_member_type = str(rule.get('Member_Type', '')).strip().lower()
-                        if rule_member_type == relationship.lower():
+                        if rule_member_type == normalized_rel.lower():
                             age_from = rule.get('age_from', 0)
                             age_to = rule.get('age_to', 100)
                             if pd.notna(age_from) and pd.notna(age_to):
