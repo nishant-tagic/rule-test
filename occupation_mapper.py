@@ -79,11 +79,7 @@ class OccupationMapper:
             }
         
         return None
-    
-
-    
-
-    
+        
     def map_occupation(self, input_occupation):
         """Main method to map input occupation to AGP classification"""
         

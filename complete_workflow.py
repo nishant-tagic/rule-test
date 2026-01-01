@@ -274,41 +274,16 @@ class CompleteWorkflow:
         
         return coverage_result
     
-    def step5_compare_response(self, coverage_result, api_response):
-        """Step 5: Compare expected coverage with API response"""
+    def step5_generate_markdown_report(self, payload, api_response):
+        """Step 5: Generate detailed markdown report"""
         
         print("\n" + "="*60)
-        print("🔍 STEP 5: Comparing with API Response")
-        print("="*60)
-        
-        comparison = self.coverage_matcher.compare_with_api_response(coverage_result, api_response)
-        
-        self.save_json("05_coverage_comparison.json", {
-            "timestamp": datetime.now().isoformat(),
-            "comparison": comparison
-        })
-        
-        self.workflow_data['coverage_comparison'] = comparison
-        
-        print(f"📊 API Coverages Found: {comparison['total_api_coverages']}")
-        
-        for comp in comparison.get('rule_comparisons', []):
-            print(f"\n   Rule {comp['rule_id']} (Score: {comp['rule_score']}):")
-            print(f"      Mandatory: {comp['mandatory']['match_percentage']}% ({comp['mandatory']['count_found']}/{comp['mandatory']['count_expected']})")
-            print(f"      Optional: {comp['optional']['match_percentage']}% ({comp['optional']['count_found']}/{comp['optional']['count_expected']})")
-        
-        return comparison
-    
-    def step6_generate_markdown_report(self, payload, api_response):
-        """Step 6: Generate detailed markdown report"""
-        
-        print("\n" + "="*60)
-        print("📝 STEP 6: Generating Markdown Report")
+        print("📝 STEP 5: Generating Markdown Report")
         print("="*60)
         
         report = self._build_markdown_report(payload, api_response)
         
-        report_path = os.path.join(self.session_folder, "06_detailed_report.md")
+        report_path = os.path.join(self.session_folder, "05_detailed_report.md")
         with open(report_path, 'w') as f:
             f.write(report)
         
@@ -321,7 +296,6 @@ class CompleteWorkflow:
         
         timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         coverage = self.workflow_data.get('coverage_matching', {})
-        comparison = self.workflow_data.get('coverage_comparison', {})
         
         report = f"""# TATA AIG API Test Report
 
@@ -349,10 +323,8 @@ class CompleteWorkflow:
         api_message = 'No response'
         
         if api_response and isinstance(api_response, dict):
-            outer_data = api_response.get('data', {})
-            if isinstance(outer_data, dict):
-                api_status = outer_data.get('statusCode', 'N/A')
-                api_message = outer_data.get('message', 'N/A')
+            api_status = api_response.get('statusCode', 'N/A')
+            api_message = api_response.get('message', 'N/A')
         
         report += f"""**Status:** {api_status}  
 **Message:** {api_message}
@@ -360,12 +332,7 @@ class CompleteWorkflow:
 """
         # API Response Section
         if api_response and isinstance(api_response, dict):
-            outer_data = api_response.get('data', {})
-            
-            if isinstance(outer_data, dict):
-                inner_data = outer_data.get('data', {})
-            else:
-                inner_data = {}
+            inner_data = api_response.get('data', {})
             
             if isinstance(inner_data, dict):
                 quotes = inner_data.get('quotes', [])
@@ -395,6 +362,251 @@ class CompleteWorkflow:
         report += """
 ---
 
+## 📡 API Response Details
+
+### Token Response
+"""
+        
+        # Add Token Response Table
+        token_data = self.workflow_data.get('token', {})
+        if token_data:
+            report += """
+| Field | Value |
+|-------|-------|
+"""
+            report += f"| Status | {token_data.get('status', 'N/A')} |\n"
+            report += f"| Expires In | {token_data.get('expires_in', 'N/A')}s |\n"
+        
+        report += """
+### Occupation Mappings
+"""
+        
+        # Add Occupation Mappings Table
+        mappings = self.workflow_data.get('occupation_mappings', [])
+        if mappings:
+            report += """
+| Type | Relationship | Input Occupation | Matched Occupation | AGP | Match Type | Confidence |
+|------|--------------|------------------|-------------------|-----|------------|------------|
+"""
+            for mapping in mappings:
+                m_type = mapping.get('type', 'N/A')
+                rel = mapping.get('relationship', 'N/A' if m_type == 'proposer' else 'N/A')
+                input_occ = mapping.get('input', 'N/A')
+                result = mapping.get('result', {})
+                
+                if result.get('success'):
+                    pm = result.get('primary_match', {})
+                    matched_occ = pm.get('matched_occupation', 'N/A')
+                    agp = pm.get('agp_classification', 'N/A')
+                    match_type = pm.get('match_type', 'N/A')
+                    confidence = pm.get('confidence', 'N/A')
+                else:
+                    matched_occ = 'No match'
+                    agp = 'N/A'
+                    match_type = 'N/A'
+                    confidence = 'N/A'
+                
+                report += f"| {m_type} | {rel} | {input_occ} | {matched_occ} | {agp} | {match_type} | {confidence} |\n"
+        
+        report += """
+### Quote Details
+"""
+        
+        # Add Quote Details Table
+        if api_response and isinstance(api_response, dict):
+            inner_data = api_response.get('data', {})
+            
+            if isinstance(inner_data, dict):
+                quotes = inner_data.get('quotes', [])
+            else:
+                quotes = []
+            
+            if quotes:
+                quote = quotes[0]
+                report += """
+| Field | Value |
+|-------|-------|
+"""
+                report += f"| Quote Number | {quote.get('quoteNo', 'N/A')} |\n"
+                report += f"| Product Code | {quote.get('productCode', 'N/A')} |\n"
+                report += f"| Product Name | {quote.get('productName', 'N/A')} |\n"
+                report += f"| Plan Type | {quote.get('planType', 'N/A')} |\n"
+                report += f"| Tenure | {quote.get('tenure', 'N/A')} years |\n"
+                report += f"| Total Premium | ₹{quote.get('premium', 0):,.2f} |\n"
+                report += f"| Is Finalized | {quote.get('isFinalize', False)} |\n"
+                
+                # Premium Breakup
+                premium_breakup = quote.get('premiumBreakup', {})
+                if premium_breakup:
+                    report += """
+### Premium Breakup
+"""
+                    report += """
+| Component | Value |
+|-----------|-------|
+"""
+                    report += f"| Base Premium | ₹{premium_breakup.get('basePremium', 0):,.2f} |\n"
+                    report += f"| Premium (with GST) | ₹{premium_breakup.get('premium', 0):,.2f} |\n"
+                    report += f"| Premium (without GST) | ₹{premium_breakup.get('premiumWithoutGST', 0):,.2f} |\n"
+                    report += f"| Addon Covers Premium | ₹{premium_breakup.get('addonCoversPremium', 0):,.2f} |\n"
+                    report += f"| Total Loading | ₹{premium_breakup.get('totalLoading', 0):,.2f} |\n"
+                    report += f"| Total Discount | ₹{premium_breakup.get('totalDiscount', 0):,.2f} |\n"
+                    report += f"| Adjustment Amount | ₹{premium_breakup.get('adjustmentAmount', 0):,.2f} |\n"
+                    
+                    # Discounts
+                    additional_discount = premium_breakup.get('additionalDiscount', {})
+                    if additional_discount:
+                        report += """
+### Discounts Applied
+"""
+                        report += """
+| Discount Type | Percentage | Value |
+|---------------|------------|-------|
+"""
+                        for disc_type, disc_data in additional_discount.items():
+                            if isinstance(disc_data, dict):
+                                percentage = disc_data.get('percentage', 0)
+                                value = disc_data.get('value', 0)
+                                report += f"| {disc_type.replace('_', ' ').title()} | {percentage}% | ₹{value:,.2f} |\n"
+                    
+                    # Loadings
+                    additional_loading = premium_breakup.get('additionalLoading', {})
+                    if additional_loading:
+                        report += """
+### Loadings Applied
+"""
+                        report += """
+| Loading Type | Percentage | Value |
+|--------------|------------|-------|
+"""
+                        for load_type, load_data in additional_loading.items():
+                            if isinstance(load_data, dict):
+                                percentage = load_data.get('percentage', 0)
+                                value = load_data.get('value', 0)
+                                report += f"| {load_type.replace('_', ' ').title()} | {percentage}% | ₹{value:,.2f} |\n"
+                
+                # Premium Breakup Section
+                report += """
+### 💰 Premium Breakup Details
+"""
+                if premium_breakup:
+                    report += """
+| Component | Amount (₹) |
+|-----------|------------|
+"""
+                    report += f"| **Total Premium** | **{premium_breakup.get('premium', 0):,.2f}** |\n"
+                    report += f"| Base Premium | {premium_breakup.get('basePremium', 0):,.2f} |\n"
+                    report += f"| Premium (without GST) | {premium_breakup.get('premiumWithoutGST', 0):,.2f} |\n"
+                    report += f"| Addon Covers Premium | {premium_breakup.get('addonCoversPremium', 0):,.2f} |\n"
+                    report += f"| Total Loading | {premium_breakup.get('totalLoading', 0):,.2f} |\n"
+                    report += f"| Total Discount | {premium_breakup.get('totalDiscount', 0):,.2f} |\n"
+                    report += f"| Adjustment Amount | {premium_breakup.get('adjustmentAmount', 0):,.2f} |\n"
+                
+                # Addon Covers by Group
+                addon_covers = quote.get('addonCovers', {})
+                if addon_covers:
+                    # Group addon covers by group number
+                    groups = {}
+                    for cover_key, cover_data in addon_covers.items():
+                        if '_G' in cover_key:
+                            group_num = cover_key.split('_G')[1]
+                            if group_num not in groups:
+                                groups[group_num] = []
+                            groups[group_num].append((cover_key, cover_data))
+                    
+                    # Package Summary Table
+                    report += """
+### 📦 Package Summary (Groups & Riders)
+"""
+                    report += """
+| Package | Relationship | Rule ID | Status | Mandatory Riders | Optional Riders | Total Premium (₹) |
+|---------|--------------|---------|--------|------------------|-----------------|-------------------|
+"""
+                    
+                    # Sort groups numerically and create summary
+                    for group_num in sorted(groups.keys(), key=lambda x: int(x)):
+                        group_covers = groups[group_num]
+                        
+                        # Get relationship and rule ID from first cover in group
+                        first_cover = group_covers[0][1]
+                        relationship = first_cover.get('relationship', 'N/A')
+                        rule_id = first_cover.get('ruleId', 'N/A')
+                        
+                        # Check if any cover in this group is opted
+                        group_opted = any(cover_data.get('opted', False) for _, cover_data in group_covers)
+                        status = '✅ Selected' if group_opted else '⬜ Available'
+                        
+                        # Separate mandatory and optional riders
+                        mandatory_riders = []
+                        optional_riders = []
+                        total_premium = 0
+                        
+                        for cover_key, cover_data in group_covers:
+                            cover_code = cover_key.split('_')[0] if '_' in cover_key else cover_key
+                            premium_val = cover_data.get('value', 0)
+                            
+                            if cover_data.get('isMandatory'):
+                                mandatory_riders.append(cover_code)
+                            else:
+                                optional_riders.append(cover_code)
+                            
+                            # Only count premium for opted covers
+                            if cover_data.get('opted', False):
+                                total_premium += premium_val
+                        
+                        # Format rider lists
+                        mandatory_str = ', '.join(sorted(set(mandatory_riders))) if mandatory_riders else 'None'
+                        optional_str = ', '.join(sorted(set(optional_riders))) if optional_riders else 'None'
+                        
+                        report += f"| G{group_num} | {relationship} | {rule_id} | {status} | {mandatory_str} | {optional_str} | {total_premium:,.2f} |\n"
+                    
+                    report += """
+### 📦 Addon Covers by Group
+"""
+                    
+                    # Sort groups numerically
+                    for group_num in sorted(groups.keys(), key=lambda x: int(x)):
+                        group_covers = groups[group_num]
+                        
+                        # Get relationship and rule ID from first cover in group
+                        first_cover = group_covers[0][1]
+                        relationship = first_cover.get('relationship', 'N/A')
+                        rule_id = first_cover.get('ruleId', 'N/A')
+                        
+                        # Check if any cover in this group is opted
+                        group_opted = any(cover_data.get('opted', False) for _, cover_data in group_covers)
+                        opted_indicator = '✅ SELECTED' if group_opted else '⬜ Available'
+                        
+                        report += f"""
+#### Group {group_num} - {relationship} (Rule ID: {rule_id}) {opted_indicator}
+
+| Cover Code | Cover Name | Type | Opted | Sum Insured | Premium (₹) |
+|------------|------------|------|-------|-------------|-------------|
+"""
+                        
+                        for cover_key, cover_data in sorted(group_covers, key=lambda x: x[0]):
+                            cover_code = cover_key.split('_')[0] if '_' in cover_key else cover_key
+                            cover_name = cover_data.get('name', 'N/A')
+                            is_mandatory = 'Mandatory' if cover_data.get('isMandatory') else 'Optional'
+                            opted = '✓' if cover_data.get('opted') else '✗'
+                            
+                            si_data = cover_data.get('sumInsured', {})
+                            if isinstance(si_data, dict):
+                                si_value = si_data.get('value')
+                                if si_value is not None:
+                                    sum_insured = f"₹{si_value:,.0f}"
+                                else:
+                                    sum_insured = 'N/A'
+                            else:
+                                sum_insured = 'N/A'
+                            
+                            premium_val = cover_data.get('value', 0)
+                            
+                            report += f"| {cover_code} | {cover_name} | {is_mandatory} | {opted} | {sum_insured} | {premium_val:,.2f} |\n"
+        
+        report += """
+---
+
 ## 📋 Expected Coverage (Matched Rules)
 
 """
@@ -410,48 +622,240 @@ class CompleteWorkflow:
                     report += f"**{member_rel}:** ❌ No rules (Age: {status.get('age')}, {status.get('employment_type')}) - {reasons[0] if reasons else 'N/A'}\n\n"
         
         if coverage.get('success') and coverage.get('matched_rules'):
-            for i, rule in enumerate(coverage['matched_rules'], 1):
-                mandatory_codes = [d['code'] for d in rule['mandatory_coverage']['details']]
-                optional_codes = [d['code'] for d in rule['optional_coverage']['details']]
+            # Group rules by member type
+            rules_by_member = {}
+            for rule in coverage['matched_rules']:
+                member_type = rule['member_type']
+                if member_type not in rules_by_member:
+                    rules_by_member[member_type] = []
+                rules_by_member[member_type].append(rule)
+            
+            # Create separate table for each member type
+            for member_type, rules in rules_by_member.items():
+                report += f"\n### {member_type}\n\n"
                 
-                report += f"""
-### Rule {rule['rule_id']} (Score: {rule['rule_score']}) - {rule['member_type']} / {rule['occupation_type']}
-
-**Criteria:** AGP {rule['risk_class']}, Age {rule['age_range']}, Income {rule['income_range']}, Tenure {rule['tenure_range']}
-
-**Mandatory ({len(mandatory_codes)}):** `{', '.join(mandatory_codes)}`  
-**Optional ({len(optional_codes)}):** `{', '.join(optional_codes)}`
-
-"""
+                # Table header
+                report += "| Rule ID | Score | Occupation Type | AGP | Age Range | Income Range | Tenure | Mandatory Coverages | Optional Coverages |\n"
+                report += "|---------|-------|-----------------|-----|-----------|--------------|--------|---------------------|--------------------|\n"
+                
+                # Table rows for this member type
+                for rule in rules:
+                    mandatory_codes = [d['code'] for d in rule['mandatory_coverage']['details']]
+                    optional_codes = [d['code'] for d in rule['optional_coverage']['details']]
+                    
+                    report += f"| {rule['rule_id']} | {rule['rule_score']} | {rule['occupation_type']} | {rule['risk_class']} | {rule['age_range']} | {rule['income_range']} | {rule['tenure_range']} | {', '.join(mandatory_codes)} | {', '.join(optional_codes)} |\n"
+                
+                report += "\n"
         else:
             report += "\n❌ No matching coverage rules found.\n"
         
+        # Coverage Comparison Section
         report += """
 ---
 
-## 🔍 Comparison (Expected vs Actual)
+## 🔍 Coverage Comparison: API Response vs Expected Rules
 
 """
         
-        if comparison.get('rule_comparisons'):
-            report += f"**API Coverages Found:** {comparison.get('total_api_coverages', 0)}\n\n"
-            
-            # Condensed comparison table
-            report += "| Rule | Member | Mandatory Match | Optional Match | Overall |\n"
-            report += "|------|--------|-----------------|----------------|----------|\n"
-            
-            for comp in comparison['rule_comparisons']:
-                mand_pct = comp['mandatory']['match_percentage']
-                opt_pct = comp['optional']['match_percentage']
-                avg_pct = round((mand_pct + opt_pct) / 2, 1)
-                mand_str = f"{comp['mandatory']['count_found']}/{comp['mandatory']['count_expected']} ({mand_pct}%)"
-                opt_str = f"{comp['optional']['count_found']}/{comp['optional']['count_expected']} ({opt_pct}%)"
-                
-                report += f"| {comp['rule_id']} | {comp.get('member_type', 'N/A')} | {mand_str} | {opt_str} | {avg_pct}% |\n"
-            
-            report += "\n"
+        # Build comparison if we have both API response and coverage rules
+        if api_response and isinstance(api_response, dict) and coverage.get('success') and coverage.get('matched_rules'):
+            inner_data = api_response.get('data', {})
+            if isinstance(inner_data, dict):
+                quotes = inner_data.get('quotes', [])
+                if quotes:
+                    quote = quotes[0]
+                    addon_covers = quote.get('addonCovers', {})
+                    
+                    if addon_covers:
+                        # Group addon covers by group number and relationship
+                        groups = {}
+                        for cover_key, cover_data in addon_covers.items():
+                            if '_G' in cover_key:
+                                group_num = cover_key.split('_G')[1]
+                                rule_id = cover_data.get('ruleId')
+                                relationship = cover_data.get('relationship', 'Unknown')
+                                
+                                if group_num not in groups:
+                                    groups[group_num] = {
+                                        'rule_id': rule_id,
+                                        'relationship': relationship,
+                                        'covers': []
+                                    }
+                                
+                                cover_code = cover_key.split('_')[0] if '_' in cover_key else cover_key
+                                groups[group_num]['covers'].append({
+                                    'code': cover_code,
+                                    'name': cover_data.get('name', 'N/A'),
+                                    'is_mandatory': cover_data.get('isMandatory', False),
+                                    'opted': cover_data.get('opted', False)
+                                })
+                        
+                        # Create a lookup for matched rules by rule_id
+                        rules_lookup = {}
+                        for rule in coverage.get('matched_rules', []):
+                            rule_id = str(int(rule['rule_id']))  # Convert to string for comparison
+                            rules_lookup[rule_id] = rule
+                        
+                        # Summary statistics
+                        summary_stats = {
+                            'total_groups': 0,
+                            'perfect_match': 0,
+                            'mandatory_issues': 0,
+                            'optional_issues': 0,
+                            'no_rule_found': 0,
+                            'groups_details': []
+                        }
+                        
+                        # Compare each group with its corresponding rule
+                        for group_num in sorted(groups.keys(), key=lambda x: int(x)):
+                            group_data = groups[group_num]
+                            rule_id = str(int(group_data['rule_id'])) if group_data['rule_id'] else None
+                            relationship = group_data['relationship']
+                            
+                            summary_stats['total_groups'] += 1
+                            
+                            if rule_id and rule_id in rules_lookup:
+                                rule = rules_lookup[rule_id]
+                                
+                                # Get expected coverages from rule
+                                expected_mandatory = set([d['code'] for d in rule['mandatory_coverage']['details']])
+                                expected_optional = set([d['code'] for d in rule['optional_coverage']['details']])
+                                
+                                # Get actual coverages from API response
+                                actual_mandatory = set([c['code'] for c in group_data['covers'] if c['is_mandatory']])
+                                actual_optional = set([c['code'] for c in group_data['covers'] if not c['is_mandatory']])
+                                
+                                # Calculate matches and mismatches
+                                mandatory_match = expected_mandatory & actual_mandatory
+                                mandatory_missing = expected_mandatory - actual_mandatory
+                                mandatory_extra = actual_mandatory - expected_mandatory
+                                
+                                optional_match = expected_optional & actual_optional
+                                optional_missing = expected_optional - actual_optional
+                                optional_extra = actual_optional - expected_optional
+                                
+                                # Determine overall status
+                                mandatory_has_issues = bool(mandatory_missing or mandatory_extra)
+                                optional_has_issues = bool(optional_missing or optional_extra)
+                                
+                                if not mandatory_has_issues and not optional_has_issues:
+                                    summary_stats['perfect_match'] += 1
+                                    overall_status = '✅ Perfect'
+                                elif mandatory_has_issues:
+                                    summary_stats['mandatory_issues'] += 1
+                                    overall_status = '⚠️ Mandatory Issues'
+                                else:
+                                    summary_stats['optional_issues'] += 1
+                                    overall_status = 'ℹ️ Optional Issues'
+                                
+                                if not mandatory_missing and not mandatory_extra:
+                                    mandatory_status = '✅ Perfect Match'
+                                elif mandatory_missing:
+                                    mandatory_status = f'⚠️ Missing {len(mandatory_missing)} cover(s)'
+                                else:
+                                    mandatory_status = f'⚠️ Extra {len(mandatory_extra)} cover(s)'
+                                
+                                if not optional_missing and not optional_extra:
+                                    optional_status = '✅ Perfect Match'
+                                elif optional_missing:
+                                    optional_status = f'⚠️ Missing {len(optional_missing)} cover(s)'
+                                else:
+                                    optional_status = f'ℹ️ Extra {len(optional_extra)} cover(s)'
+                                
+                                # Store summary details
+                                summary_stats['groups_details'].append({
+                                    'group': f"G{group_num}",
+                                    'relationship': relationship,
+                                    'rule_id': rule_id,
+                                    'status': overall_status,
+                                    'mandatory_matched': len(mandatory_match),
+                                    'mandatory_missing': len(mandatory_missing),
+                                    'mandatory_extra': len(mandatory_extra),
+                                    'optional_matched': len(optional_match),
+                                    'optional_missing': len(optional_missing),
+                                    'optional_extra': len(optional_extra)
+                                })
+                                
+                                report += f"""
+### Group {group_num} - {relationship} (Rule ID: {rule_id})
+
+**Mandatory Coverage Comparison:** {mandatory_status}
+
+| Category | Covers | Count |
+|----------|--------|-------|
+| ✅ Matched | {', '.join(sorted(mandatory_match)) if mandatory_match else 'None'} | {len(mandatory_match)} |
+| ❌ Missing in API | {', '.join(sorted(mandatory_missing)) if mandatory_missing else 'None'} | {len(mandatory_missing)} |
+| ➕ Extra in API | {', '.join(sorted(mandatory_extra)) if mandatory_extra else 'None'} | {len(mandatory_extra)} |
+| 📋 Expected (Rule) | {', '.join(sorted(expected_mandatory)) if expected_mandatory else 'None'} | {len(expected_mandatory)} |
+| 📋 Actual (API) | {', '.join(sorted(actual_mandatory)) if actual_mandatory else 'None'} | {len(actual_mandatory)} |
+
+**Optional Coverage Comparison:** {optional_status}
+
+| Category | Covers | Count |
+|----------|--------|-------|
+| ✅ Matched | {', '.join(sorted(optional_match)) if optional_match else 'None'} | {len(optional_match)} |
+| ❌ Missing in API | {', '.join(sorted(optional_missing)) if optional_missing else 'None'} | {len(optional_missing)} |
+| ➕ Extra in API | {', '.join(sorted(optional_extra)) if optional_extra else 'None'} | {len(optional_extra)} |
+| 📋 Expected (Rule) | {', '.join(sorted(expected_optional)) if expected_optional else 'None'} | {len(expected_optional)} |
+| 📋 Actual (API) | {', '.join(sorted(actual_optional)) if actual_optional else 'None'} | {len(actual_optional)} |
+
+"""
+                            else:
+                                summary_stats['no_rule_found'] += 1
+                                summary_stats['groups_details'].append({
+                                    'group': f"G{group_num}",
+                                    'relationship': relationship,
+                                    'rule_id': rule_id or 'N/A',
+                                    'status': '❌ No Rule',
+                                    'mandatory_matched': 0,
+                                    'mandatory_missing': 0,
+                                    'mandatory_extra': 0,
+                                    'optional_matched': 0,
+                                    'optional_missing': 0,
+                                    'optional_extra': 0
+                                })
+                                
+                                report += f"""
+### Group {group_num} - {relationship} (Rule ID: {rule_id})
+
+⚠️ **No matching rule found in Expected Coverage for Rule ID {rule_id}**
+
+"""
+                        
+                        # Add Summary Section
+                        report += """
+---
+
+### 📊 Comparison Summary
+
+"""
+                        
+                        # Overall statistics
+                        report += f"""
+**Overall Statistics:**
+
+| Metric | Count | Percentage |
+|--------|-------|------------|
+| Total Groups Analyzed | {summary_stats['total_groups']} | 100% |
+| ✅ Perfect Match | {summary_stats['perfect_match']} | {(summary_stats['perfect_match']/summary_stats['total_groups']*100) if summary_stats['total_groups'] > 0 else 0:.1f}% |
+| ⚠️ Mandatory Coverage Issues | {summary_stats['mandatory_issues']} | {(summary_stats['mandatory_issues']/summary_stats['total_groups']*100) if summary_stats['total_groups'] > 0 else 0:.1f}% |
+| ℹ️ Optional Coverage Issues | {summary_stats['optional_issues']} | {(summary_stats['optional_issues']/summary_stats['total_groups']*100) if summary_stats['total_groups'] > 0 else 0:.1f}% |
+| ❌ No Rule Found | {summary_stats['no_rule_found']} | {(summary_stats['no_rule_found']/summary_stats['total_groups']*100) if summary_stats['total_groups'] > 0 else 0:.1f}% |
+
+**Detailed Group Status:**
+
+| Group | Relationship | Rule ID | Status | Mandatory (✅/❌/➕) | Optional (✅/❌/➕) |
+|-------|--------------|---------|--------|---------------------|-------------------|
+"""
+                        
+                        for detail in summary_stats['groups_details']:
+                            mand_str = f"{detail['mandatory_matched']}/{detail['mandatory_missing']}/{detail['mandatory_extra']}"
+                            opt_str = f"{detail['optional_matched']}/{detail['optional_missing']}/{detail['optional_extra']}"
+                            report += f"| {detail['group']} | {detail['relationship']} | {detail['rule_id']} | {detail['status']} | {mand_str} | {opt_str} |\n"
+                        
+                        report += "\n"
         else:
-            report += "⚠️ No comparison available (API returned no quotes)\n\n"
+            report += "\n⚠️ Comparison not available - missing API response or coverage rules.\n"
         
         report += f"""
 ---
@@ -466,8 +870,7 @@ class CompleteWorkflow:
 | `02_api_response.json` | Complete API response |
 | `03_occupation_mappings.json` | Occupation to AGP mappings |
 | `04_coverage_matching.json` | Coverage rule matching results |
-| `05_coverage_comparison.json` | Expected vs actual comparison |
-| `06_detailed_report.md` | This report |
+| `05_detailed_report.md` | This report |
 
 ---
 
@@ -542,19 +945,15 @@ class CompleteWorkflow:
         # Step 4: Match Coverage
         coverage_result = self.step4_match_coverage(payload, member_agp_map)
         
-        # Step 5: Compare with Response
-        if coverage_result['success'] and api_response:
-            self.step5_compare_response(coverage_result, api_response)
-        
-        # Step 6: Generate Markdown Report
-        self.step6_generate_markdown_report(payload, api_response)
+        # Step 5: Generate Markdown Report (removed comparison step)
+        self.step5_generate_markdown_report(payload, api_response)
         
         # Final summary
         print("\n" + "="*60)
         print("🏁 WORKFLOW COMPLETED")
         print("="*60)
         print(f"📁 Results: {self.session_folder}")
-        print(f"📝 Report: {self.session_folder}/06_detailed_report.md")
+        print(f"📝 Report: {self.session_folder}/05_detailed_report.md")
         
         return True
 
