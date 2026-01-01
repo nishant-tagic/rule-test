@@ -11,6 +11,9 @@ ENV/
 # Environment variables
 .env
 
+# API Results
+api_results/
+
 # Excel temporary files
 ~$*.xlsx
 

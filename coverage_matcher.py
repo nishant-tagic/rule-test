@@ -69,39 +69,44 @@ class CoverageMatcher:
         """Calculate age from DOB - alias for calculate_age"""
         return self.calculate_age(dob_str)
     
-    def extract_criteria_from_payload(self, payload, agp_classification, state=None):
-        """Extract matching criteria from payload"""
+    def extract_criteria_from_payload(self, payload, member_agp_map, state=None):
+        """Extract matching criteria from payload with member-specific AGP"""
         
         criteria = {
             'channel': payload.get('producerType', ''),
             'business_type': payload.get('businessType', ''),
             'tenure': payload.get('tenure', 1),
-            'agp_classification': agp_classification,
+            'member_agp_map': member_agp_map,  # Store member-specific AGP map
             'state': state or '',
         }
         
-        # Extract member details with calculated age from DOB
+        # Extract member details with calculated age from DOB and their specific AGP
         members = []
         for member in payload.get('memberDetails', []):
             dob = member.get('dob', '')
+            relationship = member.get('relationship', '')
             
             # Calculate age from DOB
             age = self.calculate_age(dob) if dob else None
             
+            # Get member-specific AGP
+            member_agp = member_agp_map.get(relationship, 'A')
+            
             member_info = {
-                'relationship': member.get('relationship', ''),
+                'relationship': relationship,
                 'dob': dob,
                 'age': age,
                 'gender': member.get('gender', ''),
                 'occupation': member.get('occupation', ''),
                 'employment_type': member.get('employmentType', ''),
-                'annual_income': member.get('annualIncome', 0)
+                'annual_income': member.get('annualIncome', 0),
+                'agp_classification': member_agp  # Add member-specific AGP
             }
             members.append(member_info)
             
             # Print age calculation for visibility
             if age is not None:
-                print(f"   📅 {member_info['relationship']}: DOB {dob} → Age {age} years")
+                print(f"   📅 {member_info['relationship']}: DOB {dob} → Age {age} years, AGP: {member_agp}")
         
         criteria['members'] = members
         
@@ -166,18 +171,8 @@ class CoverageMatcher:
         else:
             matches['tenure'] = {'matched': True, 'expected': 'Any', 'actual': criteria['tenure']}
         
-        # Match risk class (AGP) - Critical match
+        # Match risk class (AGP) - Member-specific matching
         rule_risk_class = str(rule.get('risk_class', '')).strip()
-        if rule_risk_class and rule_risk_class.lower() != 'nan':
-            if criteria['agp_classification'] and rule_risk_class.upper() == criteria['agp_classification'].upper():
-                matches['risk_class'] = {'matched': True, 'expected': rule_risk_class, 'actual': criteria['agp_classification']}
-            else:
-                matches['risk_class'] = {'matched': False, 'expected': rule_risk_class, 'actual': criteria['agp_classification']}
-                is_match = False
-        else:
-            matches['risk_class'] = {'matched': True, 'expected': 'Any', 'actual': criteria['agp_classification']}
-        
-        # Get rule's member type for targeted matching
         rule_member_type = str(rule.get('Member_Type', '')).strip()
         rule_member_type_lower = rule_member_type.lower() if rule_member_type and rule_member_type.lower() != 'nan' else ''
         
@@ -188,6 +183,37 @@ class CoverageMatcher:
                 if member['relationship'].lower() == rule_member_type_lower:
                     target_member = member
                     break
+        
+        # Match AGP for the specific member
+        if rule_risk_class and rule_risk_class.lower() != 'nan':
+            if target_member:
+                # Check AGP for the specific member
+                member_agp = target_member.get('agp_classification', 'A')
+                if rule_risk_class.upper() == member_agp.upper():
+                    matches['risk_class'] = {'matched': True, 'expected': rule_risk_class, 'actual': member_agp, 'member': target_member['relationship']}
+                else:
+                    matches['risk_class'] = {'matched': False, 'expected': rule_risk_class, 'actual': member_agp, 'member': target_member['relationship']}
+                    is_match = False
+            else:
+                # No specific member type in rule, check if any member matches
+                any_member_matches = False
+                member_agps = []
+                for member in criteria['members']:
+                    member_agp = member.get('agp_classification', 'A')
+                    member_agps.append(f"{member['relationship']}:{member_agp}")
+                    if rule_risk_class.upper() == member_agp.upper():
+                        any_member_matches = True
+                        break
+                
+                if any_member_matches:
+                    matches['risk_class'] = {'matched': True, 'expected': rule_risk_class, 'actual': member_agps}
+                else:
+                    matches['risk_class'] = {'matched': False, 'expected': rule_risk_class, 'actual': member_agps}
+                    is_match = False
+        else:
+            # Rule doesn't specify AGP
+            member_agps = [f"{m['relationship']}:{m.get('agp_classification', 'A')}" for m in criteria['members']]
+            matches['risk_class'] = {'matched': True, 'expected': 'Any', 'actual': member_agps}
         
         # Match member type
         if rule_member_type_lower:
@@ -380,26 +406,25 @@ class CoverageMatcher:
         
         return details
     
-    def match_coverage(self, payload, agp_classification, state=None):
-        """Main method to match coverage based on payload and AGP"""
+    def match_coverage(self, payload, member_agp_map, state=None):
+        """Main method to match coverage based on payload with member-specific AGP"""
         
-        print(f"\n🎯 Matching coverage for AGP: {agp_classification}")
+        print(f"\n🎯 Matching coverage with member-specific AGP: {member_agp_map}")
         if state:
             print(f"   📍 State filter: {state}")
         
-        # Extract criteria from payload (this will calculate ages from DOB)
-        criteria = self.extract_criteria_from_payload(payload, agp_classification, state)
+        # Extract criteria from payload (this will calculate ages from DOB and assign member-specific AGP)
+        criteria = self.extract_criteria_from_payload(payload, member_agp_map, state)
         
         print(f"\n   📋 Matching Criteria:")
         print(f"      State: {criteria['state'] or 'Any'}")
         print(f"      Channel: {criteria['channel']}")
         print(f"      Business Type: {criteria['business_type']}")
         print(f"      Tenure: {criteria['tenure']} years")
-        print(f"      AGP Classification: {criteria['agp_classification']}")
         print(f"      Members: {len(criteria['members'])}")
         
         for member in criteria['members']:
-            print(f"         - {member['relationship']}: Age {member['age']} (DOB: {member['dob']}), Income ₹{member['annual_income']:,}, {member['employment_type']}")
+            print(f"         - {member['relationship']}: Age {member['age']} (DOB: {member['dob']}), AGP: {member.get('agp_classification', 'A')}, Income ₹{member['annual_income']:,}, {member['employment_type']}")
         
         # Find all matching rules
         all_matching_rules = self.find_all_matching_rules(criteria)
@@ -732,7 +757,10 @@ def test_coverage_matcher():
         ]
     }
     
-    result = matcher.match_coverage(test_payload, "A")
+    # Member-specific AGP map
+    member_agp_map = {"Self": "A"}
+    
+    result = matcher.match_coverage(test_payload, member_agp_map)
     
     print("\n" + "="*60)
     print("📊 Coverage Match Result")

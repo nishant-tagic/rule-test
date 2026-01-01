@@ -172,6 +172,7 @@ class CompleteWorkflow:
             self.occupation_mapper = OccupationMapper()
         
         mappings = []
+        member_agp_map = {}  # Map relationship to AGP
         
         # Map proposer occupation
         proposer_occ = payload.get('proposer', {}).get('occupation', '')
@@ -187,7 +188,7 @@ class CompleteWorkflow:
                 pm = result['primary_match']
                 print(f"👤 Proposer: {proposer_occ} → {pm['matched_occupation']} (AGP: {pm['agp_classification']})")
         
-        # Map member occupations
+        # Map member occupations - each member gets their own AGP
         for member in payload.get('memberDetails', []):
             occ = member.get('occupation', '')
             rel = member.get('relationship', 'Unknown')
@@ -203,30 +204,43 @@ class CompleteWorkflow:
                 
                 if result['success']:
                     pm = result['primary_match']
-                    print(f"👤 {rel}: {occ} → {pm['matched_occupation']} (AGP: {pm['agp_classification']})")
+                    agp = pm['agp_classification']
+                    member_agp_map[rel] = agp
+                    print(f"👤 {rel}: {occ} → {pm['matched_occupation']} (AGP: {agp})")
+                else:
+                    # Default to 'A' if mapping fails
+                    member_agp_map[rel] = 'A'
+                    print(f"👤 {rel}: {occ} → No match found (Default AGP: A)")
+            else:
+                # No occupation provided, default to 'A'
+                member_agp_map[rel] = 'A'
+                print(f"👤 {rel}: No occupation (Default AGP: A)")
         
         self.save_json("03_occupation_mappings.json", {
             "timestamp": datetime.now().isoformat(),
-            "mappings": mappings
+            "mappings": mappings,
+            "member_agp_map": member_agp_map
         })
         
         self.workflow_data['occupation_mappings'] = mappings
+        self.workflow_data['member_agp_map'] = member_agp_map
         
         # Get primary AGP (from Self member or first member)
         primary_agp = 'A'
         for m in mappings:
-            if m.get('relationship') == 'Self' or m.get('type') == 'proposer':
+            if m.get('relationship') == 'Self':
                 if m['result']['success']:
                     primary_agp = m['result']['primary_match']['agp_classification']
                     break
         
         self.workflow_data['primary_agp'] = primary_agp
-        print(f"\n🎯 Primary AGP Classification: {primary_agp}")
+        print(f"\n🎯 Member-specific AGP Classifications: {member_agp_map}")
+        print(f"🎯 Primary AGP (Self): {primary_agp}")
         
-        return mappings, primary_agp
+        return mappings, member_agp_map
     
-    def step4_match_coverage(self, payload, agp_classification):
-        """Step 4: Match coverage based on criteria"""
+    def step4_match_coverage(self, payload, member_agp_map):
+        """Step 4: Match coverage based on criteria with member-specific AGP"""
         
         print("\n" + "="*60)
         print("📋 STEP 4: Matching Coverage Rules")
@@ -238,11 +252,12 @@ class CompleteWorkflow:
         if not self.coverage_matcher:
             self.coverage_matcher = CoverageMatcher()
         
-        coverage_result = self.coverage_matcher.match_coverage(payload, agp_classification, self.state)
+        # Match coverage for each member with their specific AGP
+        coverage_result = self.coverage_matcher.match_coverage(payload, member_agp_map, self.state)
         
         self.save_json("04_coverage_matching.json", {
             "timestamp": datetime.now().isoformat(),
-            "agp_classification": agp_classification,
+            "member_agp_map": member_agp_map,
             "state": self.state,
             "result": coverage_result
         })
@@ -498,7 +513,7 @@ class CompleteWorkflow:
                         "dob": "02/01/2007",
                         "relationship": "Self",
                         "gender": "Male",
-                        "occupation": "Airport - Baggage Handler",
+                        "occupation": "Agricultural Engineer",
                         "employmentType": "Salaried",
                         "annualIncome": 1000000
                     },
@@ -506,7 +521,7 @@ class CompleteWorkflow:
                         "dob": "01/01/1956",
                         "relationship": "Spouse",
                         "gender": "Female",
-                        "occupation": "Basket Maker",
+                        "occupation": "Air Traffic Controller",
                         "employmentType": "Self employed",
                         "annualIncome": 1000000
                     }
@@ -522,10 +537,10 @@ class CompleteWorkflow:
         api_response = self.step2_hit_api(payload)
         
         # Step 3: Map Occupations
-        mappings, primary_agp = self.step3_map_occupations(payload)
+        mappings, member_agp_map = self.step3_map_occupations(payload)
         
         # Step 4: Match Coverage
-        coverage_result = self.step4_match_coverage(payload, primary_agp)
+        coverage_result = self.step4_match_coverage(payload, member_agp_map)
         
         # Step 5: Compare with Response
         if coverage_result['success'] and api_response:
