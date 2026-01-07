@@ -578,15 +578,26 @@ class CompleteWorkflow:
         if not addon_covers:
             return
         
+        # Get packages information for ruleId mapping
+        packages = quote.get('packages', {})
+        
         # Group addon covers
         groups = {}
         for cover_key, cover_data in addon_covers.items():
             if '_G' in cover_key:
                 group_num = cover_key.split('_G')[1]
+                relationship = cover_data.get('relationship', 'Unknown')
+                
+                # Get ruleId from packages section
+                rule_id = None
+                package_key = f'G{group_num}'
+                if package_key in packages:
+                    rule_id = packages[package_key].get('ruleId')
+                
                 if group_num not in groups:
                     groups[group_num] = {
-                        'rule_id': cover_data.get('ruleId'),
-                        'relationship': cover_data.get('relationship', 'Unknown'),
+                        'rule_id': rule_id,
+                        'relationship': relationship,
                         'covers': []
                     }
                 
@@ -997,6 +1008,9 @@ class CompleteWorkflow:
                 # Addon Covers by Group
                 addon_covers = quote.get('addonCovers', {})
                 if addon_covers:
+                    # Get packages information for ruleId mapping
+                    packages = quote.get('packages', {})
+                    
                     # Group addon covers by group number
                     groups = {}
                     for cover_key, cover_data in addon_covers.items():
@@ -1019,10 +1033,15 @@ class CompleteWorkflow:
                     for group_num in sorted(groups.keys(), key=lambda x: int(x)):
                         group_covers = groups[group_num]
                         
-                        # Get relationship and rule ID from first cover in group
+                        # Get relationship from first cover and rule ID from packages
                         first_cover = group_covers[0][1]
                         relationship = first_cover.get('relationship', 'N/A')
-                        rule_id = first_cover.get('ruleId', 'N/A')
+                        
+                        # Get ruleId from packages section
+                        package_key = f'G{group_num}'
+                        rule_id = 'N/A'
+                        if package_key in packages:
+                            rule_id = packages[package_key].get('ruleId', 'N/A')
                         
                         # Check if any cover in this group is opted
                         group_opted = any(cover_data.get('opted', False) for _, cover_data in group_covers)
@@ -1060,10 +1079,15 @@ class CompleteWorkflow:
                     for group_num in sorted(groups.keys(), key=lambda x: int(x)):
                         group_covers = groups[group_num]
                         
-                        # Get relationship and rule ID from first cover in group
+                        # Get relationship from first cover and rule ID from packages
                         first_cover = group_covers[0][1]
                         relationship = first_cover.get('relationship', 'N/A')
-                        rule_id = first_cover.get('ruleId', 'N/A')
+                        
+                        # Get ruleId from packages section
+                        package_key = f'G{group_num}'
+                        rule_id = 'N/A'
+                        if package_key in packages:
+                            rule_id = packages[package_key].get('ruleId', 'N/A')
                         
                         # Check if any cover in this group is opted
                         group_opted = any(cover_data.get('opted', False) for _, cover_data in group_covers)
@@ -1096,7 +1120,89 @@ class CompleteWorkflow:
                             
                             report += f"| {cover_code} | {cover_name} | {is_mandatory} | {opted} | {sum_insured} | {premium_val:,.2f} |\n"
         
-        report += """
+        # Get criteria values for the filtering details section
+        state_value = self.workflow_data.get('state', 'Any')
+        channel_value = payload.get('producerType', 'N/A')
+        business_type_value = payload.get('businessType', 'N/A')
+        tenure_value = payload.get('tenure', 'N/A')
+        
+        report += f"""
+---
+
+## 📊 Excel Filtering Logic - How Expected Coverage is Determined
+
+The system applies **9 different filters** to the Excel file `ASGP_Coverage_Master_Day1_Sample_Draft_test_V4.xlsx` to determine expected coverage rules:
+
+### 📋 Excel File Structure
+- **Main Sheet:** `Applicability_Rules` (240 total rules)
+- **Supporting Sheets:** `Cover Codes` (50 codes), `Age Slab`, `Tenure Slab`
+
+### 🎯 Filtering Criteria Applied
+
+#### 1️⃣ **STATE FILTER**
+- **Excel Column:** `State`
+- **Logic:** `rule_state == input_state OR rule_state is blank/NaN`
+- **Applied:** `State = "{state_value}" OR State = blank`
+
+#### 2️⃣ **CHANNEL FILTER**
+- **Excel Column:** `channel`
+- **Logic:** `rule_channel == input_channel OR rule_channel is blank/NaN`
+- **Applied:** `channel = "{channel_value}" OR channel = blank`
+
+#### 3️⃣ **BUSINESS TYPE FILTER**
+- **Excel Column:** `business_type`
+- **Logic:** `rule_business_type == input_business_type OR blank`
+- **Applied:** `business_type = "{business_type_value}" OR blank`
+
+#### 4️⃣ **TENURE FILTER**
+- **Excel Columns:** `policy_tenure_from`, `policy_tenure_to`
+- **Logic:** `policy_tenure_from ≤ input_tenure ≤ policy_tenure_to`
+- **Applied:** `tenure = {tenure_value} years must be within range`
+
+#### 5️⃣ **MEMBER TYPE FILTER**
+- **Excel Column:** `Member_Type`
+- **Logic:** `rule_member_type matches normalized_relationship`
+- **Applied:** Member types from payload (normalized: Son/Daughter → Child)
+
+#### 6️⃣ **AGP/RISK CLASS FILTER (Member-Specific)**
+- **Excel Column:** `risk_class`
+- **Logic:** `rule_risk_class == member_specific_agp`
+- **Applied:** Each member matched with their specific AGP classification
+
+#### 7️⃣ **AGE RANGE FILTER (Member-Specific)**
+- **Excel Columns:** `age_from`, `age_to`
+- **Logic:** `age_from ≤ member_age ≤ age_to`
+- **Applied:** Age calculated from DOB for each member
+
+#### 8️⃣ **INCOME RANGE FILTER (Member-Specific)**
+- **Excel Columns:** `annual_income_from`, `annual_income_to`
+- **Logic:** `income_from ≤ member_income ≤ income_to`
+- **Applied:** Annual income from payload for each member
+
+#### 9️⃣ **EMPLOYMENT TYPE FILTER (Member-Specific)**
+- **Excel Column:** `insured_occupation`
+- **Logic:** `rule_occupation == member_employment_type`
+- **Applied:** Employment type (Salaried/Self employed/etc.) for each member
+
+### 📈 **Rule Scoring & Prioritization**
+- **Excel Column:** `Rule Score`
+- **Base Scores:** 100, 200, 300, etc.
+- **State Bonus:** +100 points for state-specific rules
+- **Sorting:** Highest score rules get priority
+
+### 🎯 **Coverage Extraction Process**
+1. **Filter 240 rules** using all 9 criteria above
+2. **Sort by Rule Score** (highest first)
+3. **Extract coverage codes** from `Mandatory coverage` and `Optional Coverage` columns
+4. **Look up details** from `Cover Codes` sheet
+5. **Return expected coverage** for comparison with API response
+
+### 📊 **Filtering Results Summary**
+- **Total Rules Checked:** {coverage.get('total_rules_checked', 0)}
+- **Matching Rules Found:** {coverage.get('total_matching_rules', 0)}
+- **Highest Rule Score:** {coverage.get('highest_rule_score', 'N/A')}
+- **Rules with Highest Score:** {coverage.get('rules_with_highest_score', 0)}
+
 ---
 
 ## 📋 Expected Coverage (Matched Rules)
@@ -1159,13 +1265,21 @@ class CompleteWorkflow:
                     addon_covers = quote.get('addonCovers', {})
                     
                     if addon_covers:
+                        # Get packages information for ruleId mapping
+                        packages = quote.get('packages', {})
+                        
                         # Group addon covers by group number and relationship
                         groups = {}
                         for cover_key, cover_data in addon_covers.items():
                             if '_G' in cover_key:
                                 group_num = cover_key.split('_G')[1]
-                                rule_id = cover_data.get('ruleId')
                                 relationship = cover_data.get('relationship', 'Unknown')
+                                
+                                # Get ruleId from packages section
+                                rule_id = None
+                                package_key = f'G{group_num}'
+                                if package_key in packages:
+                                    rule_id = packages[package_key].get('ruleId')
                                 
                                 if group_num not in groups:
                                     groups[group_num] = {
@@ -1426,46 +1540,7 @@ class CompleteWorkflow:
                         "occupation": "Air Traffic Controller",
                         "employmentType": "Self employed",
                         "annualIncome": 1000000
-                    },{
-                        "dob": "01/01/2020",
-                        "relationship": "Son1",
-                        "gender": "Male",
-                        "occupation": "Toddler / Preschooler",
-                        "employmentType": "Home Maker/ Non Salaried",
-                        "annualIncome": 0
-                    },{
-                        "dob": "01/01/2020",
-                        "relationship": "Son2",
-                        "gender": "Male",
-                        "occupation": "Toddler / Preschooler",
-                        "employmentType": "Home Maker/ Non Salaried",
-                        "annualIncome": 0
-                    },
-                    {
-                        "dob": "01/01/2020",
-                        "relationship": "Son3",
-                        "gender": "Male",
-                        "occupation": "Toddler / Preschooler",
-                        "employmentType": "Home Maker/ Non Salaried",
-                        "annualIncome": 0
-                    },
-                    {
-                        "dob": "01/01/2020",
-                        "relationship": "Daughter1",
-                        "gender": "Female",
-                        "occupation": "Students",
-                        "employmentType": "Home Maker/ Non Salaried",
-                        "annualIncome": 0
-                    },
-                    {
-                        "dob": "01/01/2020",
-                        "relationship": "Daughter2",
-                        "gender": "Female",
-                        "occupation": "Students",
-                        "employmentType": "Home Maker/ Non Salaried",
-                        "annualIncome": 0
                     }
-                    
                 ]
             }
             
