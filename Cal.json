@@ -1,0 +1,129 @@
+{
+  "policy_info": {
+    "risk_class": "B",
+    "occupation_type": "Self Employed",
+    "annual_income": 1000000,
+    "weekly_income": 19231,
+    "multiplier": 25,
+    "tenure_years": 2
+  },
+  "sum_insured_eligibility": {
+    "minimum": 500000,
+    "maximum": 25000000,
+    "loan_amount": 5000000,
+    "emi_monthly": 60000,
+    "emi_3_months": 180000,
+    "eligible_annual_income": 1750000
+  },
+  "covers": [
+    {
+      "name": "Accidental Death",
+      "rate_type": "Per Lakh",
+      "rate": 75.38,
+      "sum_insured": 25000000,
+      "premium": 18845.77,
+      "gc_premium": 21663.21
+    },
+    {
+      "name": "Permanent Total Disability",
+      "rate_type": "Per Lakh",
+      "rate": 6.28,
+      "sum_insured": 25000000,
+      "premium": 1570.55,
+      "gc_premium": 1805.35
+    },
+    {
+      "name": "Permanent Partial Disability",
+      "rate_type": "Per Lakh",
+      "rate": 6.32,
+      "sum_insured": 25000000,
+      "premium": 1581.11,
+      "gc_premium": 1817.49
+    },
+    {
+      "name": "Temporary Total Disability",
+      "rate_type": "Per Lakh",
+      "sum_insured": 3500000,
+      "premium": 1169.78,
+      "gc_premium": 1344.66,
+      "note": "₹17,514 per week max upto 104 weeks"
+    },
+    {
+      "name": "In-patient Hospitalization",
+      "rate_type": "Absolute",
+      "sum_insured": 700000,
+      "premium": 838.10,
+      "gc_premium": 963.40
+    },
+    {
+      "name": "Child Education Benefit",
+      "rate_type": "Per Lakh",
+      "rate": 125.64,
+      "sum_insured": 500000,
+      "premium": 628.19,
+      "gc_premium": 722.11
+    },
+    {
+      "name": "Loan Shield",
+      "rate_type": "Per Lakh",
+      "rate": 35.18,
+      "sum_insured": 5000000,
+      "premium": 1758.94,
+      "gc_premium": 2021.90
+    },
+    {
+      "name": "Burns",
+      "rate_type": "Per Lakh",
+      "rate": 22.45,
+      "sum_insured": 750000,
+      "premium": 168.38,
+      "gc_premium": 193.55
+    },
+    {
+      "name": "Fractures",
+      "rate_type": "Per Lakh",
+      "rate": 265.65,
+      "sum_insured": 250000,
+      "premium": 664.13,
+      "gc_premium": 763.42
+    },
+    {
+      "name": "Public Common Carrier",
+      "rate_type": "Per Lakh",
+      "rate": 3.14,
+      "sum_insured": 25000000,
+      "premium": 785.24,
+      "gc_premium": 902.63
+    },
+    {
+      "name": "Adventure Sports",
+      "rate_type": "Absolute",
+      "premium": 8101.18,
+      "gc_premium": 9312.30
+    },
+    {
+      "name": "Global Treatment",
+      "rate_type": "Absolute",
+      "sum_insured": 5000000,
+      "premium": 9524.00,
+      "gc_premium": 10947.73
+    }
+  ],
+  "premium_summary": {
+    "base_premium_1_year": 54682.94,
+    "tenure_years": 2,
+    "base_premium_2_years": 109365.89,
+    "risk_class_loading_percent": 10,
+    "risk_class_loading_amount": 10936.59,
+    "after_risk_loading": 120302.48,
+    "occupation_loading_percent": 10,
+    "occupation_loading_amount": 12030.25,
+    "after_occupation_loading": 132332.72,
+    "family_discount": 0,
+    "employee_discount": 0,
+    "online_discount": 0,
+    "tenure_discount_percent": 5,
+    "tenure_discount_amount": 6616.64,
+    "final_premium": 125716.09
+  }
+}

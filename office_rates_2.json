@@ -1,0 +1,167 @@
+{
+    "temporary_total_disability": {
+        "non_income_linked": {
+            "2-24_weeks": {
+                "risk_premium": 4172,
+                "office_premium_lt_5cr": 7586,
+                "office_premium_ge_5cr": 8345
+            },
+            "24-48_weeks": {
+                "risk_premium": 4552,
+                "office_premium_lt_5cr": 8276,
+                "office_premium_ge_5cr": 9104
+            },
+            "48-72_weeks": {
+                "risk_premium": 4931,
+                "office_premium_lt_5cr": 8966,
+                "office_premium_ge_5cr": 9862
+            },
+            "72_plus_weeks": {
+                "risk_premium": 5310,
+                "office_premium_lt_5cr": 9655,
+                "office_premium_ge_5cr": 10621
+            }
+        },
+        "income_linked": {
+            "2-24_weeks": {
+                "risk_premium": 1669,
+                "office_premium_lt_5cr": 3035,
+                "office_premium_ge_5cr": 3338
+            },
+            "24-48_weeks": {
+                "risk_premium": 1821,
+                "office_premium_lt_5cr": 3310,
+                "office_premium_ge_5cr": 3641
+            },
+            "48-72_weeks": {
+                "risk_premium": 1972,
+                "office_premium_lt_5cr": 3586,
+                "office_premium_ge_5cr": 3945
+            },
+            "72_plus_weeks": {
+                "risk_premium": 2124,
+                "office_premium_lt_5cr": 3862,
+                "office_premium_ge_5cr": 4248
+            }
+        }
+    },
+    "deductible_options": {
+        "0_week": 0,
+        "1_week": 10,
+        "2_week": 20,
+        "3_week": 30
+    },
+    "waiting_period_discounts": {
+        "0_days": 0,
+        "30_days": 10,
+        "60_days": 15,
+        "90_days": 20
+    },
+    "outpatient_accidental": {
+        "10000": 61,
+        "20000": 114,
+        "30000": 160,
+        "40000": 198,
+        "50000": 229,
+        "60000": 251,
+        "70000": 293,
+        "80000": 305,
+        "90000": 343,
+        "100000": 381
+    },
+    "inpatient_accidental": {
+        "100000": 324,
+        "200000": 419,
+        "300000": 514,
+        "400000": 610,
+        "500000": 686,
+        "600000": 762,
+        "700000": 838,
+        "800000": 876,
+        "900000": 914,
+        "1000000": 952
+    },
+    "emergency_road_ambulance": {
+        "5000": 17.14,
+        "10000": 27.43,
+        "25000": 42.86
+    },
+    "emergency_air_ambulance": {
+        "500000": 76.19,
+        "1000000": 133.33,
+        "2500000": 285.72
+    },
+    "family_transportation": {
+        "50000": 4.95
+    },
+    "premium_benefit_loading": 15,
+    "physiotherapy": {
+        "session_amount": 1000,
+        "max_sessions": 15,
+        "premium": 14.29
+    },
+    "bereavement_counselling": {
+        "session_amount": 3000,
+        "max_sessions": 3,
+        "premium": 15
+    },
+    "adventure_sports_loading": 20,
+    "pet_care": {
+        "daily_cover": {
+            "1000": 5,
+            "2000": 8
+        },
+        "hospitalisation_per_lakh": 102.37
+    },
+    "accidental_daily_cash": {
+        "1000": 57.14,
+        "1500": 85.72,
+        "3000": 171.43
+    },
+    "imported_medicine_transport": {
+        "20000": 1.55
+    },
+    "trip_cancellation": {
+        "3000": 5,
+        "5000": 10
+    },
+    "trip_interruption": {
+        "3000": 5,
+        "5000": 10
+    },
+    "missed_connection": {
+        "1000": 3,
+        "2000": 5,
+        "3000": 8
+    },
+    "accommodation_extension": {
+        "3000": 15,
+        "5000": 20
+    },
+    "global_inpatient_treatment": {
+        "500000": 952,
+        "1000000": 1905,
+        "1500000": 2857,
+        "2000000": 3810,
+        "2500000": 4762,
+        "3000000": 5714,
+        "3500000": 6667,
+        "4000000": 7619,
+        "4500000": 8572,
+        "5000000": 9524
+    },
+    "personal_effects": {
+        "50000": 693,
+        "100000": 1040,
+        "deductibles": {
+            "5000": {
+                "50000": 693,
+                "100000": 1040
+            },
+            "10000": {
+                "50000": 659,
+                "100000": 988
+            }
+        }
+    }
+}

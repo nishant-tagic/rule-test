@@ -1,0 +1,236 @@
+{
+  "Accidental Death": {
+    "rate": "Per Lakh",
+    "riskPremium": 41.46,
+    "officePremiumBelow5Cr": 75.38,
+    "officePremiumAboveOrEqual5Cr": 82.92
+  },
+  "Permanent Total Disability": {
+    "rate": "Per Lakh",
+    "riskPremium": 3.46,
+    "officePremiumBelow5Cr": 6.28,
+    "officePremiumAboveOrEqual5Cr": 6.91
+  },
+  "Permanent Partial Disability": {
+    "rate": "Per Lakh",
+    "riskPremium": 3.48,
+    "officePremiumBelow5Cr": 6.32,
+    "officePremiumAboveOrEqual5Cr": 6.96
+  },
+  "Temporary Total Disability": {
+    "rate": "Per Lakh",
+    "riskPremium": "Refer Below Table",
+    "officePremiumBelow5Cr": null,
+    "officePremiumAboveOrEqual5Cr": null
+  },
+  "Out-patient accidental expenses": {
+    "rate": "Absolute",
+    "riskPremium": "Refer Below Table",
+    "officePremiumBelow5Cr": null,
+    "officePremiumAboveOrEqual5Cr": null
+  },
+  "In-patient accidental hospitalization expenses": {
+    "rate": "Absolute",
+    "riskPremium": "Refer Below Table",
+    "officePremiumBelow5Cr": null,
+    "officePremiumAboveOrEqual5Cr": null
+  },
+  "Coma Benefit": {
+    "rate": "Per Lakh",
+    "riskPremium": 4.27,
+    "officePremiumBelow5Cr": 7.76,
+    "officePremiumAboveOrEqual5Cr": 0
+  },
+  "Child Education Benefit": {
+    "rate": "Per Lakh",
+    "riskPremium": 69.1,
+    "officePremiumBelow5Cr": 125.64,
+    "officePremiumAboveOrEqual5Cr": 0
+  },
+  "Loan Shield": {
+    "rate": "Per Lakh",
+    "riskPremium": 19.35,
+    "officePremiumBelow5Cr": 35.18,
+    "officePremiumAboveOrEqual5Cr": 0
+  },
+  "Emergency Road Ambulance": {
+    "rate": "Absolute",
+    "riskPremium": "Refer Below Table",
+    "officePremiumBelow5Cr": null,
+    "officePremiumAboveOrEqual5Cr": null
+  },
+  "Emergency Air Ambulance": {
+    "rate": "Absolute",
+    "riskPremium": "Refer Below Table",
+    "officePremiumBelow5Cr": null,
+    "officePremiumAboveOrEqual5Cr": null
+  },
+  "Cost of External Medical Aid": {
+    "rate": "Per Lakh",
+    "riskPremium": 8.16,
+    "officePremiumBelow5Cr": 14.84,
+    "officePremiumAboveOrEqual5Cr": 0
+  },
+  "Fractures": {
+    "rate": "Per Lakh",
+    "riskPremium": 146.11,
+    "officePremiumBelow5Cr": 265.65,
+    "officePremiumAboveOrEqual5Cr": 0
+  },
+  "Burns": {
+    "rate": "Per Lakh",
+    "riskPremium": 12.35,
+    "officePremiumBelow5Cr": 22.45,
+    "officePremiumAboveOrEqual5Cr": 0
+  },
+  "Family Transportation": {
+    "rate": "Absolute",
+    "riskPremium": "Refer Below Table",
+    "officePremiumBelow5Cr": null,
+    "officePremiumAboveOrEqual5Cr": null
+  },
+  "Repatriation of Mortal Remains": {
+    "rate": "Per Mile",
+    "riskPremium": 2.2,
+    "officePremiumBelow5Cr": 4,
+    "officePremiumAboveOrEqual5Cr": 0
+  },
+  "Home Alteration and Vehicle Modification": {
+    "rate": "Per Lakh",
+    "riskPremium": 2.75,
+    "officePremiumBelow5Cr": 5,
+    "officePremiumAboveOrEqual5Cr": 0
+  },
+  "Premium Benefit": {
+    "rate": "Absolute",
+    "riskPremium": "Refer Below Table",
+    "officePremiumBelow5Cr": null,
+    "officePremiumAboveOrEqual5Cr": null
+  },
+  "Special Child Care Benefit": {
+    "rate": "Per Lakh",
+    "riskPremium": 2.85,
+    "officePremiumBelow5Cr": 5.19,
+    "officePremiumAboveOrEqual5Cr": 0
+  },
+  "Surviving Child Benefit": {
+    "rate": "Per Lakh",
+    "riskPremium": 1.73,
+    "officePremiumBelow5Cr": 3.14,
+    "officePremiumAboveOrEqual5Cr": 0
+  },
+  "Physiotherapy Benefit": {
+    "rate": "Absolute",
+    "riskPremium": "Refer Below Table",
+    "officePremiumBelow5Cr": null,
+    "officePremiumAboveOrEqual5Cr": null
+  },
+  "Funeral Benefit": {
+    "rate": "Per Mile",
+    "riskPremium": 2.2,
+    "officePremiumBelow5Cr": 4,
+    "officePremiumAboveOrEqual5Cr": 0
+  },
+  "Bereavement and Trauma Counselling Benefit": {
+    "rate": "Absolute",
+    "riskPremium": "Refer Below Table",
+    "officePremiumBelow5Cr": null,
+    "officePremiumAboveOrEqual5Cr": null
+  },
+  "Marriage Expenses for Children": {
+    "rate": "Per Lakh",
+    "riskPremium": 1.73,
+    "officePremiumBelow5Cr": 3.14,
+    "officePremiumAboveOrEqual5Cr": 0
+  },
+  "Public (Common Carrier Benefit)": {
+    "rate": "Per Lakh",
+    "riskPremium": 1.73,
+    "officePremiumBelow5Cr": 3.14,
+    "officePremiumAboveOrEqual5Cr": 3.46
+  },
+  "Adventure Sports": {
+    "rate": "Absolute",
+    "riskPremium": "Refer Below Table",
+    "officePremiumBelow5Cr": null,
+    "officePremiumAboveOrEqual5Cr": null
+  },
+  "Parental Care": {
+    "rate": "Per Lakh",
+    "riskPremium": 1.73,
+    "officePremiumBelow5Cr": 3.14,
+    "officePremiumAboveOrEqual5Cr": 0
+  },
+  "Pet Care": {
+    "rate": "Absolute and Per Lakh",
+    "riskPremium": "Refer Below Table",
+    "officePremiumBelow5Cr": null,
+    "officePremiumAboveOrEqual5Cr": null
+  },
+  "Prolonged Hospitalization Benefit": {
+    "rate": "Per Mile",
+    "riskPremium": 0.63,
+    "officePremiumBelow5Cr": 1.14,
+    "officePremiumAboveOrEqual5Cr": 0
+  },
+  "Restore Benefit": {
+    "rate": "Per Lakh",
+    "riskPremium": 1.1,
+    "officePremiumBelow5Cr": 2,
+    "officePremiumAboveOrEqual5Cr": 0
+  },
+  "Accidental Hospitalization Daily Cash": {
+    "rate": "Absolute",
+    "riskPremium": "Refer Below Table",
+    "officePremiumBelow5Cr": null,
+    "officePremiumAboveOrEqual5Cr": null
+  },
+  "EMI Protect": {
+    "rate": "Per Lakh",
+    "riskPremium": 225.21,
+    "officePremiumBelow5Cr": 409.47,
+    "officePremiumAboveOrEqual5Cr": 0
+  },
+  "Transportation of Imported Medicines": {
+    "rate": "Absolute",
+    "riskPremium": "Refer Below Table",
+    "officePremiumBelow5Cr": null,
+    "officePremiumAboveOrEqual5Cr": null
+  },
+  "Trip Cancellation": {
+    "rate": "Absolute",
+    "riskPremium": "Refer Below Table",
+    "officePremiumBelow5Cr": null,
+    "officePremiumAboveOrEqual5Cr": null
+  },
+  "Trip Interruption": {
+    "rate": "Absolute",
+    "riskPremium": "Refer Below Table",
+    "officePremiumBelow5Cr": null,
+    "officePremiumAboveOrEqual5Cr": null
+  },
+  "Missed Connection": {
+    "rate": "Absolute",
+    "riskPremium": "Refer Below Table",
+    "officePremiumBelow5Cr": null,
+    "officePremiumAboveOrEqual5Cr": null
+  },
+  "Accommodation Extension": {
+    "rate": "Absolute",
+    "riskPremium": "Refer Below Table",
+    "officePremiumBelow5Cr": null,
+    "officePremiumAboveOrEqual5Cr": null
+  },
+  "Global Treatment for Inpatient Accident Hospitalization": {
+    "rate": "Absolute",
+    "riskPremium": "Refer Below Table",
+    "officePremiumBelow5Cr": null,
+    "officePremiumAboveOrEqual5Cr": null
+  },
+  "Personal Effects – Damage to Portable Electronics": {
+    "rate": "Absolute",
+    "riskPremium": "Refer Below Table",
+    "officePremiumBelow5Cr": null,
+    "officePremiumAboveOrEqual5Cr": null
+  }
+}
